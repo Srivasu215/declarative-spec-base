@@ -1,0 +1,1 @@
+# declarative-spec-base
