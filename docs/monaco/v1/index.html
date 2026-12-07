@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Declarative Spec Base · Monaco Gallery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="./styles/index.css" rel="stylesheet">
+    <link href="./styles/style1.css" rel="stylesheet">
+    <link href="./styles/style2.css" rel="stylesheet">
+    <link href="./styles/style3.css" rel="stylesheet">
+    <link href="./styles/style4.css" rel="stylesheet">
+    <link href="./styles/style5.css" rel="stylesheet">
+    <link href="./styles/style6.css" rel="stylesheet">
+</head>
+
+<body>
+    <header class="spec-toolbar py-2 px-3">
+        <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <h1 class="h6 mb-0 fw-bold">declarative-spec-base · v2/spec.json</h1>
+                <span id="specCountBadge" class="badge text-bg-primary">Loading…</span>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <input id="specFilterInput" type="search" class="form-control form-control-sm"
+                    style="width: 220px;" placeholder="Filter keys (e.g. card, table)…" aria-label="Filter spec keys">
+                <select id="styleModeSelect" class="form-select form-select-sm" style="width: auto;"
+                    aria-label="Card style mode">
+                    <option value="mixed" selected>Mixed Styles (1–6)</option>
+                    <option value="1">Style 1 · Flush</option>
+                    <option value="2">Style 2 · Padded</option>
+                    <option value="3">Style 3 · Elevated</option>
+                    <option value="4">Style 4 · Dark IDE</option>
+                    <option value="5">Style 5 · Left Ribbon</option>
+                    <option value="6">Style 6 · Inset</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-fluid p-3">
+        <div id="specGrid" class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3"></div>
+    </main>
+
+    <script>
+        window.require = {
+            paths: {
+                vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs"
+            }
+        };
+        window.MonacoEnvironment = {
+            getWorkerUrl: function () {
+                const workerMain = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js";
+                const workerSource = "self.MonacoEnvironment = { baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/' }; importScripts('" + workerMain + "');";
+                return "data:text/javascript;charset=utf-8," + encodeURIComponent(workerSource);
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script type="module" src="https://keshavsoft.github.io/dom-primitive-bindings/dist/v8/min.js"></script>
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

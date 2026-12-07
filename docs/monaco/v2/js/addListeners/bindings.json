@@ -1,0 +1,5 @@
+[
+  { "event": "input", "selector": "#specFilterInput", "action": "filterSpecs" },
+  { "event": "change", "selector": "#styleModeSelect", "action": "changeStyleMode" },
+  { "event": "click", "selector": "[data-copy-key]", "action": "copySpecJson" }
+]
