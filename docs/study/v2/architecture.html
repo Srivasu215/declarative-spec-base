@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="File-by-file architecture of declarative-spec-base: package.json, src/index.js, v1 vs v2, global registration, and docs/json sync.">
+    <title>Architecture &amp; Files · declarative-spec-base</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="./index.html">
+                <span class="brand-mark">DS</span>
+                <span>declarative-spec-base</span>
+                <span class="brand-sub">v1.2.2</span>
+            </a>
+            <nav class="site-nav" aria-label="Documentation navigation">
+                <a href="./index.html">Overview</a>
+                <a href="./tree-spec.html">Tree &amp; Blueprints</a>
+                <a class="current" href="./architecture.html" aria-current="page">Architecture</a>
+                <a href="./usage.html">Usage</a>
+                <a class="nav-monaco" href="./monaco.html">Monaco</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="sub-hero">
+            <div class="breadcrumb">
+                <a href="./index.html">Overview</a>
+                <span>/</span>
+                <span>Architecture</span>
+            </div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Source-to-Docs Pipeline</p>
+            <h1>How <code>package.json</code>, <code>src/v2/</code>, and <code>scripts/</code> fit together</h1>
+            <p class="hero-lede">
+                Every folder in this repository has one focused job: <code>src/</code> holds the pure blueprint
+                catalog and global registration helper, <code>scripts/</code> syncs the newest JSON version, and
+                <code>docs/</code> publishes the browser bundles, JSON contract, and Monaco viewers.
+            </p>
+        </section>
+
+        <section class="article-section">
+            <h2>1. Four-Stage Data Flow</h2>
+            <p>Tracing execution from the npm entry point to the published assets:</p>
+            <div class="pipeline">
+                <article class="pipe-step">
+                    <span class="step-num">Stage 1</span>
+                    <h3><code>package.json</code></h3>
+                    <p>Defines ESM package entry (<code>./src/index.js</code>) and build scripts (<code>build</code>, <code>build:json</code>).</p>
+                </article>
+                <article class="pipe-step">
+                    <span class="step-num">Stage 2</span>
+                    <h3><code>src/index.js</code></h3>
+                    <p>Re-exports <code>./v2/index.js</code> as the active catalog, exposing <code>spec</code>, <code>meta</code>, and global setup.</p>
+                </article>
+                <article class="pipe-step">
+                    <span class="step-num">Stage 3</span>
+                    <h3><code>scripts/sync-latest-json.mjs</code></h3>
+                    <p>Finds the highest <code>src/vN</code> directory (<code>v2</code>) and copies its JSON files into <code>docs/json/v2/</code>.</p>
+                </article>
+                <article class="pipe-step">
+                    <span class="step-num">Stage 4</span>
+                    <h3><code>docs/dist &amp; docs/monaco</code></h3>
+                    <p>Publishes minified browser bundles (<code>docs/dist/v2/min.js</code>) and powers the Monaco galleries.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="article-section">
+            <h2>2. Complete File-by-File Breakdown</h2>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>File Path</th>
+                            <th>Role</th>
+                            <th>Exact Behavior</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>package.json</code></td>
+                            <td>Package Manifest</td>
+                            <td>Package <code>declarative-spec-base</code> (<code>1.2.2</code>), <code>"type": "module"</code>, exports <code>./src/index.js</code>, runs <code>npx @keshavsoft/build-cli &amp;&amp; npm run build:json</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>src/index.js</code></td>
+                            <td>Root Entry</td>
+                            <td>Exports <code>default</code> and <code>*</code> from <code>./v2/index.js</code> so consumers get V2 automatically.</td>
+                        </tr>
+                        <tr>
+                            <td><code>src/v2/index.js</code></td>
+                            <td>Catalog Assembly</td>
+                            <td>Imports <code>spec.json</code> (with JSON import assertion), <code>meta.js</code>, and <code>register.js</code>; exports <code>{ spec, meta }</code> + default <code>spec</code>; calls <code>registerGlobal(spec)</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>src/v2/meta.js</code></td>
+                            <td>Spec Metadata</td>
+                            <td>Exports <code>{ name: "declarative-spec", version: "1.8.1" }</code> (separate from the npm package version in <code>package.json</code>).</td>
+                        </tr>
+                        <tr>
+                            <td><code>src/v2/register.js</code></td>
+                            <td>Global Browser Hook</td>
+                            <td>Initializes <code>globalThis.ks.declarative.spec.base = { meta, data: spec }</code> when <code>globalThis</code> exists.</td>
+                        </tr>
+                        <tr>
+                            <td><code>src/v2/spec.json</code></td>
+                            <td>Blueprint Catalog</td>
+                            <td>92 declarative UI component blueprints structured as <code>{ tagName, attributes, children }</code> trees.</td>
+                        </tr>
+                        <tr>
+                            <td><code>scripts/sync-latest-json.mjs</code></td>
+                            <td>JSON Publisher</td>
+                            <td>Scans <code>src/</code> for <code>v\d+</code> folders, picks the highest version (<code>v2</code>), clears <code>docs/json/v2</code>, and copies <code>.json</code> files.</td>
+                        </tr>
+                        <tr>
+                            <td><code>docs/dist/min.js</code><br><code>docs/dist/v2/min.js</code></td>
+                            <td>Browser Bundles</td>
+                            <td>Minified outputs generated by <code>npm run build</code> for direct <code>&lt;script&gt;</code> loading in browsers.</td>
+                        </tr>
+                        <tr>
+                            <td><code>docs/json/v2/spec.json</code></td>
+                            <td>Published JSON</td>
+                            <td>Synced copy of <code>src/v2/spec.json</code> fetched at runtime by <code>docs/monaco/v1/</code> and <code>docs/monaco/v2/</code>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="article-section">
+            <h2>3. Comparing <code>src/v1/</code> vs <code>src/v2/</code></h2>
+            <p>
+                Both catalog versions share <code>meta.version = "1.8.1"</code>, while V2 streamlines the catalog and
+                updates the global namespace so multiple spec modules can coexist under <code>ks.declarative.spec</code>.
+            </p>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>V1 (<code>src/v1/</code>)</th>
+                            <th>V2 (<code>src/v2/</code> · Active)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Blueprint Count</td>
+                            <td><strong>93</strong> keys</td>
+                            <td><strong>92</strong> keys (removes <code>buildHeaderNavItemTemplate</code>)</td>
+                        </tr>
+                        <tr>
+                            <td>Root Export</td>
+                            <td>Not exported by <code>src/index.js</code></td>
+                            <td>Exported by default from <code>src/index.js</code></td>
+                        </tr>
+                        <tr>
+                            <td>Global Registration</td>
+                            <td><code>globalThis.ks.declarative.spec = { meta, data: spec }</code></td>
+                            <td><code>globalThis.ks.declarative.spec.base = { meta, data: spec }</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>docs/json/</code> Sync</td>
+                            <td>Superseded by V2</td>
+                            <td>Synced automatically by <code>npm run build:json</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="article-section">
+            <h2>4. Build &amp; Sync Commands</h2>
+            <div class="code-wrap">
+                <div class="code-bar">
+                    <span>package.json → scripts</span>
+                    <button class="copy-btn" type="button" data-copy-target="codeBuildScripts">Copy</button>
+                </div>
+                <pre class="code-block"><code id="codeBuildScripts"># 1. Build browser bundles (docs/dist/min.js & docs/dist/v2/min.js) and sync latest JSON
+npm run build
+
+# 2. Sync only the highest src/vN/*.json into docs/json/vN/
+npm run build:json</code></pre>
+            </div>
+            <div class="notice">
+                <strong>Pure contracts, zero runtime DOM coupling:</strong> <code>src/</code> contains zero DOM
+                manipulation or event listeners—only data export and global registration.
+            </div>
+        </section>
+
+        <section class="callout">
+            <div>
+                <h2>Explore the Monaco Galleries next</h2>
+                <p>See how V1 (6 styles) and V2 (12 styles) load <code>docs/json/v2/spec.json</code> and let you copy any blueprint.</p>
+            </div>
+            <a class="btn btn-primary" href="./monaco.html">Open Monaco Versions →</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · Architecture</span>
+            <div class="footer-links">
+                <a href="./index.html">Overview</a>
+                <a href="./tree-spec.html">Tree &amp; Blueprints</a>
+                <a href="./monaco.html">Monaco Versions</a>
+                <a href="./usage.html">Usage</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>

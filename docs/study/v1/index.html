@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A practical guide to declarative-spec-base JSON UI blueprints and the Monaco galleries.">
+    <title>Project guide · declarative-spec-base</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="./index.html"><span class="brand-mark">DS</span> declarative-spec-base</a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="current" href="./index.html" aria-current="page">Overview</a>
+            <a href="./blueprints.html">Blueprint format</a>
+            <a href="./integration.html">Using the package</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">A practical project guide</p>
+                <h1>UI structure, described as data.</h1>
+                <p class="hero-lede">
+                    declarative-spec-base is a versioned catalog of reusable JSON blueprints. It describes the shape
+                    of UI elements so a separate renderer can turn those descriptions into a working interface.
+                </p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="../../monaco/">Explore Monaco versions <span aria-hidden="true">→</span></a>
+                    <a class="button button-secondary" href="./blueprints.html">Understand the blueprint format</a>
+                </div>
+                <p class="hero-note">The gallery is an inspector and copier for blueprint JSON—not a live DOM builder.</p>
+            </div>
+            <aside class="hero-summary" aria-label="Current catalog at a glance">
+                <div class="summary-label">Current catalog <span class="status-dot"></span></div>
+                <div class="summary-number">92</div>
+                <div class="summary-caption">blueprints in V2</div>
+                <div class="summary-divider"></div>
+                <div class="summary-fields">
+                    <span><b>tagName</b> element</span>
+                    <span><b>attributes</b> properties</span>
+                    <span><b>children</b> nested structure</span>
+                </div>
+            </aside>
+        </section>
+
+        <section class="section-block" aria-labelledby="story-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">How the pieces fit together</p>
+                    <h2 id="story-title">One source, a few useful ways to use it</h2>
+                </div>
+                <p class="section-intro">The project separates reusable structure from the code that renders and powers it.</p>
+            </div>
+            <div class="flow-grid">
+                <article class="flow-card">
+                    <span class="step-number">01</span>
+                    <p class="card-kicker">Author</p>
+                    <h3>Blueprint catalog</h3>
+                    <p><code>src/v2/spec.json</code> defines components as JSON. Its empty child arrays and data-role attributes mark places a consumer can populate or identify.</p>
+                    <span class="card-tag">92 entries · V2</span>
+                </article>
+                <article class="flow-card">
+                    <span class="step-number">02</span>
+                    <p class="card-kicker">Publish</p>
+                    <h3>Package and JSON</h3>
+                    <p>The package exports the catalog and metadata. Build scripts publish browser bundles and sync the current version to <code>docs/json/</code>.</p>
+                    <span class="card-tag">ES module · browser bundle · raw JSON</span>
+                </article>
+                <article class="flow-card">
+                    <span class="step-number">03</span>
+                    <p class="card-kicker">Inspect</p>
+                    <h3>Monaco galleries</h3>
+                    <p>Browse the JSON, filter blueprint keys, switch card styles, and copy a selected blueprint as formatted JSON for your own project.</p>
+                    <span class="card-tag">V1 and V2 galleries</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="families-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">What's inside V2</p>
+                    <h2 id="families-title">A catalog for common interface building blocks</h2>
+                </div>
+                <a class="text-link" href="./blueprints.html">See the format and examples <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="family-grid">
+                <article class="family-card">
+                    <span class="family-icon">01</span>
+                    <h3>Tables &amp; search</h3>
+                    <p><code>tableSimple</code>, <code>tableWithSearch</code>, <code>buildHeader</code>, <code>buildBodyTr</code></p>
+                </article>
+                <article class="family-card">
+                    <span class="family-icon">02</span>
+                    <h3>Forms &amp; controls</h3>
+                    <p><code>formBase</code>, <code>buildSelect</code>, <code>buildFormField</code>, native input blueprints</p>
+                </article>
+                <article class="family-card">
+                    <span class="family-icon">03</span>
+                    <h3>Cards &amp; accordions</h3>
+                    <p><code>cardSimple</code>, <code>cardWithHeader</code>, <code>accordionSimple</code></p>
+                </article>
+                <article class="family-card">
+                    <span class="family-icon">04</span>
+                    <h3>Lists, menus &amp; headers</h3>
+                    <p><code>listSimple</code>, <code>listGroup</code>, <code>menuCardsBase</code>, <code>bootstrapHeader</code></p>
+                </article>
+            </div>
+        </section>
+
+        <section class="callout">
+            <div>
+                <p class="eyebrow">A useful distinction</p>
+                <h2>Blueprints describe structure. Your app supplies behavior.</h2>
+                <p>This package does not capture arbitrary HTML or turn copied DOM into a blueprint. A downstream renderer and application logic decide how to create elements, fill data slots, and respond to user actions.</p>
+            </div>
+            <a class="button button-light" href="./integration.html">Read how to use it <span aria-hidden="true">→</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>declarative-spec-base · project guide</span>
+        <a href="../../json/v2/spec.json">View the published V2 JSON <span aria-hidden="true">↗</span></a>
+    </footer>
+</body>
+
+</html>

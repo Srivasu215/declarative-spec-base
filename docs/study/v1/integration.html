@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Import declarative-spec-base blueprints and understand its published JSON and browser bundles.">
+    <title>Using the package · declarative-spec-base</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="./index.html"><span class="brand-mark">DS</span> declarative-spec-base</a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="./index.html">Overview</a>
+            <a href="./blueprints.html">Blueprint format</a>
+            <a class="current" href="./integration.html" aria-current="page">Using the package</a>
+        </nav>
+    </header>
+
+    <main class="article-layout">
+        <a class="back-link" href="./index.html">← Project overview</a>
+        <section class="article-hero">
+            <p class="eyebrow">From catalog to application</p>
+            <h1>Use the structure. Bring your own renderer.</h1>
+            <p class="hero-lede">Import the blueprint data into your JavaScript app, then let your existing renderer and application code decide how to create elements and connect them to real data.</p>
+        </section>
+
+        <section class="article-section">
+            <h2>1. Import the ES module</h2>
+            <p>The package's default export is the blueprint catalog. The named exports also provide the catalog as <code>spec</code> and its metadata as <code>meta</code>.</p>
+            <pre class="code-block"><code>import spec, { meta } from "declarative-spec-base";
+
+const tableBlueprint = spec.tableSimple;
+
+console.log(meta.version);        // "1.8.1"
+console.log(Object.keys(spec).length); // 92 in V2</code></pre>
+            <p class="note">The package release version in <code>package.json</code> and the catalog's <code>meta.version</code> are separate version values.</p>
+        </section>
+
+        <section class="article-section">
+            <h2>2. Choose a delivery format</h2>
+            <div class="format-grid">
+                <article class="format-card">
+                    <span class="card-kicker">For JavaScript projects</span>
+                    <h3>ES module</h3>
+                    <p>Install the npm package and import the catalog where your own renderer needs it.</p>
+                    <span class="format-label">Package entry: <code>src/index.js</code></span>
+                </article>
+                <article class="format-card">
+                    <span class="card-kicker">For browser scripts</span>
+                    <h3>Browser bundle</h3>
+                    <p>Load the published bundle to register the catalog on <code>globalThis.ks.declarative.spec.base</code>.</p>
+                    <pre class="inline-code"><code>const { meta, data } =
+  globalThis.ks.declarative.spec.base;</code></pre>
+                </article>
+                <article class="format-card">
+                    <span class="card-kicker">For tooling and inspection</span>
+                    <h3>Raw JSON</h3>
+                    <p>Read the published versioned JSON directly when a tool needs the catalog as data.</p>
+                    <a class="text-link" href="../../json/v2/spec.json">Open V2 spec.json <span aria-hidden="true">↗</span></a>
+                </article>
+            </div>
+        </section>
+
+        <section class="article-section">
+            <h2>3. Build or sync the published files</h2>
+            <p>Source lives in versioned directories under <code>src/</code>. The root entry point exports V2 by default; the sync script finds the highest <code>vN</code> directory and copies its JSON files into the matching <code>docs/json/vN/</code> directory.</p>
+            <pre class="code-block"><code># Build browser bundles and sync the latest JSON
+npm run build
+
+# Sync only the latest source JSON into docs/json/
+npm run build:json</code></pre>
+            <div class="notice">
+                <strong>These build steps publish the blueprints; they do not render a page.</strong>
+                <span>Your app or downstream DOM compiler is responsible for interpreting the JSON, providing data, and wiring up behavior.</span>
+            </div>
+        </section>
+
+        <section class="article-section">
+            <h2>What happens in the Monaco gallery?</h2>
+            <div class="timeline">
+                <div><span>1</span><p>The gallery fetches <code>docs/json/v2/spec.json</code> and lists its blueprint keys.</p></div>
+                <div><span>2</span><p>Search filters keys; the style selector changes how each read-only JSON card looks.</p></div>
+                <div><span>3</span><p>Each card's copy button copies that one entry as a formatted object, for example <code>{ "tableSimple": { ... } }</code>.</p></div>
+            </div>
+            <p class="note"><strong>Copy means copy JSON.</strong> It does not copy rendered HTML, capture a selected browser element, or convert arbitrary DOM back into this format.</p>
+        </section>
+
+        <section class="next-card">
+            <div>
+                <p class="eyebrow">Explore the source data</p>
+                <h2>See every published V2 blueprint</h2>
+                <p>Open the raw catalog or return to the guide to review the JSON structure.</p>
+            </div>
+            <div class="hero-actions">
+                <a class="button button-primary" href="../../json/v2/spec.json">Open V2 JSON <span aria-hidden="true">↗</span></a>
+                <a class="button button-secondary" href="./blueprints.html">Blueprint format</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a href="./index.html">← Project overview</a>
+        <a href="../../dist/v2/min.js">View the V2 browser bundle <span aria-hidden="true">↗</span></a>
+    </footer>
+</body>
+
+</html>

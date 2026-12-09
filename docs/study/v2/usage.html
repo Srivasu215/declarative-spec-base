@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="How to import declarative-spec-base via ES modules, browser bundles, or JSON, and render blueprints into DOM nodes.">
+    <title>Usage &amp; Rendering · declarative-spec-base</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="./index.html">
+                <span class="brand-mark">DS</span>
+                <span>declarative-spec-base</span>
+                <span class="brand-sub">v1.2.2</span>
+            </a>
+            <nav class="site-nav" aria-label="Documentation navigation">
+                <a href="./index.html">Overview</a>
+                <a href="./tree-spec.html">Tree &amp; Blueprints</a>
+                <a href="./architecture.html">Architecture</a>
+                <a class="current" href="./usage.html" aria-current="page">Usage</a>
+                <a class="nav-monaco" href="./monaco.html">Monaco</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="sub-hero">
+            <div class="breadcrumb">
+                <a href="./index.html">Overview</a>
+                <span>/</span>
+                <span>Usage</span>
+            </div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Integration Guide</p>
+            <h1>Three ways to load blueprints, plus how a renderer builds DOM</h1>
+            <p class="hero-lede">
+                Consume <code>declarative-spec-base</code> as an ES module in Node/bundlers, via the published browser
+                script (<code>docs/dist/v2/min.js</code>), or by fetching <code>docs/json/v2/spec.json</code> directly.
+            </p>
+        </section>
+
+        <section class="article-section">
+            <h2>1. Choose Your Delivery Format</h2>
+            <div class="grid-3">
+                <article class="card">
+                    <span class="pill pill-blue" style="margin-bottom: 10px;">Option A</span>
+                    <h3>ES Module</h3>
+                    <p>Import the default catalog or named <code>spec</code> and <code>meta</code> exports in JavaScript projects.</p>
+                    <p><code>src/index.js</code> → <code>src/v2/index.js</code></p>
+                </article>
+                <article class="card">
+                    <span class="pill pill-emerald" style="margin-bottom: 10px;">Option B</span>
+                    <h3>Browser Bundle</h3>
+                    <p>Load <code>docs/dist/v2/min.js</code> (or <code>docs/dist/min.js</code>) to register the catalog on <code>globalThis</code>.</p>
+                    <p><code>window.ks.declarative.spec.base</code></p>
+                </article>
+                <article class="card">
+                    <span class="pill pill-violet" style="margin-bottom: 10px;">Option C</span>
+                    <h3>Raw JSON</h3>
+                    <p>Fetch <code>docs/json/v2/spec.json</code> directly from static hosting or any backend tooling.</p>
+                    <p><a href="../../json/v2/spec.json">Open docs/json/v2/spec.json ↗</a></p>
+                </article>
+            </div>
+
+            <div class="code-wrap">
+                <div class="code-bar">
+                    <span>ES Module &amp; Browser Global Examples</span>
+                    <button class="copy-btn" type="button" data-copy-target="codeUsageImport">Copy</button>
+                </div>
+                <pre class="code-block"><code id="codeUsageImport">// 1) ES Module import
+import spec, { meta } from "declarative-spec-base";
+
+console.log(meta.version);              // "1.8.1"
+console.log(Object.keys(spec).length);  // 92
+const tableBlueprint = spec.tableSimple;
+
+// 2) Browser bundle global (after loading docs/dist/v2/min.js)
+const { meta: globalMeta, data: globalSpec } = window.ks.declarative.spec.base;</code></pre>
+            </div>
+        </section>
+
+        <section class="article-section">
+            <h2>2. Example: Turning a 3-Part Tree into Live DOM</h2>
+            <p>
+                <code>declarative-spec-base</code> intentionally provides only the blueprint data. In your application or
+                DOM compiler, a small recursive function reads <code>tagName</code>, <code>attributes</code>,
+                <code>textContent</code>, and <code>children</code> to render any table, form, card, or header into the
+                browser, and then fills <code>data-role</code> slots with live data.
+            </p>
+
+            <div class="code-wrap">
+                <div class="code-bar">
+                    <span>Example consumer renderer (illustrates how your app compiles a blueprint)</span>
+                    <button class="copy-btn" type="button" data-copy-target="codeDomCompiler">Copy</button>
+                </div>
+                <pre class="code-block"><code id="codeDomCompiler">function renderBlueprint(node) {
+  if (typeof node === "string") {
+    return document.createTextNode(node);
+  }
+
+  const el = document.createElement(node.tagName);
+
+  if (node.attributes) {
+    for (const [key, value] of Object.entries(node.attributes)) {
+      el.setAttribute(key, value);
+    }
+  }
+
+  if (node.textContent !== undefined) {
+    el.textContent = node.textContent;
+  }
+
+  if (Array.isArray(node.children)) {
+    for (const child of node.children) {
+      el.appendChild(renderBlueprint(child));
+    }
+  }
+
+  return el;
+}
+
+// Example: render tableSimple and populate its data-role slots
+const tableEl = renderBlueprint(spec.tableSimple);
+const headerRow = tableEl.querySelector('[data-role="table-header-row"]');
+const tbody = tableEl.querySelector('[data-role="table-body"]');</code></pre>
+            </div>
+
+            <div class="notice">
+                <strong>Important boundary:</strong> The function above is an example for consuming applications.
+                <code>declarative-spec-base</code> itself stays 100% framework- and DOM-free, and the Monaco galleries
+                inspect and copy blueprint JSON rather than capturing DOM elements back into JSON.
+            </div>
+        </section>
+
+        <section class="callout">
+            <div>
+                <h2>Copy ready-to-use JSON blueprints</h2>
+                <p>Open the Monaco Versions page to pick V1 or V2, filter for any component, and copy its exact JSON tree.</p>
+            </div>
+            <a class="btn btn-primary" href="./monaco.html">Explore Monaco Versions →</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · Usage</span>
+            <div class="footer-links">
+                <a href="./index.html">Overview</a>
+                <a href="./tree-spec.html">Tree &amp; Blueprints</a>
+                <a href="./architecture.html">Architecture</a>
+                <a href="./monaco.html">Monaco Versions</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>

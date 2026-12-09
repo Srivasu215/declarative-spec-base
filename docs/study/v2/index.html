@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Clear visual documentation for declarative-spec-base: 92 JSON UI blueprints built on a 3-part tree contract, browser bundles, and Monaco galleries.">
+    <title>declarative-spec-base · Documentation Overview</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="./index.html">
+                <span class="brand-mark">DS</span>
+                <span>declarative-spec-base</span>
+                <span class="brand-sub">v1.2.2</span>
+            </a>
+            <nav class="site-nav" aria-label="Documentation navigation">
+                <a class="current" href="./index.html" aria-current="page">Overview</a>
+                <a href="./tree-spec.html">Tree &amp; Blueprints</a>
+                <a href="./architecture.html">Architecture</a>
+                <a href="./usage.html">Usage</a>
+                <a class="nav-monaco" href="./monaco.html">Monaco</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="hero">
+            <div>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> Zero-Dependency UI Blueprints</p>
+                <h1>Every UI component, described as a 3-part JSON tree.</h1>
+                <p class="hero-lede">
+                    <code>declarative-spec-base</code> stores <strong>92 reusable UI blueprints</strong> inside
+                    <code>src/v2/spec.json</code>—covering Bootstrap tables, forms, native inputs, cards, accordions,
+                    lists, menus, and headers. Instead of hardcoding HTML inside JavaScript renderers, your app reads
+                    pure JSON trees and renders them cleanly in the browser.
+                </p>
+                <div class="actions-row">
+                    <a class="btn btn-primary" href="./monaco.html">Explore Monaco Versions →</a>
+                    <a class="btn btn-secondary" href="./tree-spec.html">See 3-Part Tree &amp; Table Example</a>
+                </div>
+                <div class="hero-meta-strip">
+                    <span><strong>92</strong> V2 Blueprints</span>
+                    <span><strong>93</strong> V1 Blueprints</span>
+                    <span><strong>1.8.1</strong> Spec Meta Version</span>
+                    <span><strong>ESM + Global</strong> Browser Bundle</span>
+                </div>
+            </div>
+
+            <aside class="tree-card" aria-label="3-section JSON tree contract">
+                <div class="tree-card-header">
+                    <span class="tree-card-title">The 3-Section Blueprint Tree</span>
+                    <span class="pill pill-blue">spec.json contract</span>
+                </div>
+                <div class="three-part-list">
+                    <div class="part-item">
+                        <span class="part-num part-num-1">1</span>
+                        <div>
+                            <strong>tagName</strong>
+                            <span>The HTML element to build—such as <code>div</code>, <code>table</code>, <code>thead</code>, <code>tr</code>, <code>form</code>, or <code>input</code>.</span>
+                        </div>
+                    </div>
+                    <div class="part-item">
+                        <span class="part-num part-num-2">2</span>
+                        <div>
+                            <strong>attributes</strong>
+                            <span>Classes, IDs, and <code>data-role</code> slot markers (for example <code>table-header-row</code> and <code>table-body</code>).</span>
+                        </div>
+                    </div>
+                    <div class="part-item">
+                        <span class="part-num part-num-3">3</span>
+                        <div>
+                            <strong>children</strong>
+                            <span>Ordered nested blueprint objects (or text strings); an empty <code>[]</code> marks a dynamic slot for your renderer.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tree-card-footer">
+                    <span>Optional: <code>textContent</code> for labels/buttons</span>
+                    <a href="./tree-spec.html">Inspect live examples →</a>
+                </div>
+            </aside>
+        </section>
+
+        <section class="section" aria-labelledby="how-it-works">
+            <div class="section-head">
+                <div>
+                    <p class="section-kicker">End-to-End Story</p>
+                    <h2 id="how-it-works">From <code>src/v2/</code> JSON to browser bundles &amp; Monaco</h2>
+                </div>
+                <p class="section-sub">Three clean layers keep component structure separate from rendering code.</p>
+            </div>
+
+            <div class="grid-3">
+                <article class="card">
+                    <div class="card-icon icon-blue">01</div>
+                    <h3>Pure Spec Catalog</h3>
+                    <p>
+                        <code>src/v2/spec.json</code> holds 92 declarative UI definitions alongside
+                        <code>src/v2/meta.js</code> (<code>version: "1.8.1"</code>), exported from <code>src/index.js</code>.
+                    </p>
+                    <a class="card-link-row" href="./architecture.html">Inspect src/ &amp; package.json →</a>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon icon-emerald">02</div>
+                    <h3>Build &amp; JSON Sync</h3>
+                    <p>
+                        <code>npm run build</code> bundles browser scripts into <code>docs/dist/</code> (registering
+                        <code>window.ks.declarative.spec.base</code>) and syncs the latest JSON to <code>docs/json/v2/spec.json</code>.
+                    </p>
+                    <a class="card-link-row" href="./usage.html">See ES module &amp; browser usage →</a>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon icon-violet">03</div>
+                    <h3>Monaco Visual Explorer</h3>
+                    <p>
+                        Browse all 92 blueprints 4-per-row inside read-only Monaco Editors, filter by key name,
+                        switch between card themes, and copy any entry as formatted JSON with one click.
+                    </p>
+                    <a class="card-link-row" href="./monaco.html">Open Monaco versions page →</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="families-heading">
+            <div class="section-head">
+                <div>
+                    <p class="section-kicker">Inside src/v2/spec.json</p>
+                    <h2 id="families-heading">92 blueprints organized into 4 UI families</h2>
+                </div>
+                <a class="btn btn-secondary btn-sm" href="./tree-spec.html#catalog-explorer">Search all 92 keys →</a>
+            </div>
+
+            <div class="grid-4">
+                <a class="card" href="./tree-spec.html#table-walkthrough">
+                    <span class="pill pill-blue" style="margin-bottom: 12px;">34 Blueprints</span>
+                    <h3>Tables &amp; Search</h3>
+                    <p>Complete table shells (<code>tableSimple</code>, <code>tableWithSearch</code>), headers, footers, colgroups, rows, and action cells.</p>
+                </a>
+
+                <a class="card" href="./tree-spec.html#catalog-explorer">
+                    <span class="pill pill-emerald" style="margin-bottom: 12px;">37 Blueprints</span>
+                    <h3>Forms &amp; Native Inputs</h3>
+                    <p><code>formBase</code>, <code>formSimple</code>, <code>buildSelect</code>, <code>buildDataList</code>, and 22 <code>buildFormFieldNative_*</code> specs.</p>
+                </a>
+
+                <a class="card" href="./tree-spec.html#catalog-explorer">
+                    <span class="pill pill-violet" style="margin-bottom: 12px;">10 Blueprints</span>
+                    <h3>Cards &amp; Accordions</h3>
+                    <p><code>cardSimple</code>, <code>cardWithHeader</code>, <code>cardWithFooter</code>, <code>cardImageTop</code>, and <code>accordionSimple</code>.</p>
+                </a>
+
+                <a class="card" href="./tree-spec.html#catalog-explorer">
+                    <span class="pill pill-amber" style="margin-bottom: 12px;">11 Blueprints</span>
+                    <h3>Lists, Menus &amp; Headers</h3>
+                    <p><code>listSimple</code>, <code>listGroup</code>, <code>menuCardsBase</code>, <code>headerBase</code>, and <code>bootstrapHeader</code>.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="subpages-heading">
+            <div class="section-head">
+                <div>
+                    <p class="section-kicker">Documentation Pages</p>
+                    <h2 id="subpages-heading">Dive deeper into each topic</h2>
+                </div>
+                <p class="section-sub">Each detailed guide lives in its own focused sub-page.</p>
+            </div>
+
+            <div class="grid-2">
+                <a class="card" href="./tree-spec.html">
+                    <h3>Tree Structure &amp; 92 Blueprints</h3>
+                    <p>Walk through how tables, forms, and headers map to the 3-section JSON tree, inspect a live table blueprint breakdown, and filter every V2 key.</p>
+                    <span class="card-link-row">Open tree-spec.html →</span>
+                </a>
+
+                <a class="card" href="./architecture.html">
+                    <h3>Repository Architecture &amp; Build Flow</h3>
+                    <p>Explore <code>package.json</code>, <code>src/index.js</code>, V1 vs V2 differences, global registration, and <code>scripts/sync-latest-json.mjs</code>.</p>
+                    <span class="card-link-row">Open architecture.html →</span>
+                </a>
+
+                <a class="card" href="./monaco.html">
+                    <h3>Monaco Gallery Versions (V1 &amp; V2)</h3>
+                    <p>Compare Monaco V1 (6 card styles) and Monaco V2 (12 card styles), understand lazy loading &amp; 1-click JSON copy, and launch either version.</p>
+                    <span class="card-link-row">Open monaco.html →</span>
+                </a>
+
+                <a class="card" href="./usage.html">
+                    <h3>Using the Package &amp; Rendering in Browser</h3>
+                    <p>Load blueprints via ES module, <code>docs/dist/v2/min.js</code>, or raw JSON, and see a minimal recursive DOM compiler example.</p>
+                    <span class="card-link-row">Open usage.html →</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="callout">
+            <div>
+                <h2>Ready to inspect and copy any blueprint JSON?</h2>
+                <p>Head to the Monaco Versions page to explore V1 (6 styles) and V2 (12 styles) side-by-side and open the interactive spec grid.</p>
+            </div>
+            <a class="btn btn-primary" href="./monaco.html">Explore Monaco Versions →</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · Study V2 Documentation</span>
+            <div class="footer-links">
+                <a href="./tree-spec.html">Tree &amp; Blueprints</a>
+                <a href="./architecture.html">Architecture</a>
+                <a href="./monaco.html">Monaco Versions</a>
+                <a href="./usage.html">Usage</a>
+                <a href="../../json/v2/spec.json">Raw v2/spec.json ↗</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
