@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Understand the 3-section JSON tree contract (tagName, attributes, children), inspect table and form blueprints, and search all 92 V2 specs.">
+    <title>Tree Structure &amp; Blueprints · declarative-spec-base</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="./index.html">
+                <span class="brand-mark">DS</span>
+                <span>declarative-spec-base</span>
+                <span class="brand-sub">v1.2.2</span>
+            </a>
+            <nav class="site-nav" aria-label="Documentation navigation">
+                <a href="./index.html">Overview</a>
+                <a class="current" href="./tree-spec.html" aria-current="page">Tree &amp; Blueprints</a>
+                <a href="./architecture.html">Architecture</a>
+                <a href="./usage.html">Usage</a>
+                <a class="nav-monaco" href="./monaco.html">Monaco</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="sub-hero">
+            <div class="breadcrumb">
+                <a href="./index.html">Overview</a>
+                <span>/</span>
+                <span>Tree &amp; Blueprints</span>
+            </div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> The 3-Section JSON Tree</p>
+            <h1>How every component maps to <code>tagName</code>, <code>attributes</code>, and <code>children</code></h1>
+            <p class="hero-lede">
+                Every entry in <code>src/v2/spec.json</code> represents a component as a pure JSON tree rather than an
+                HTML string. This gives downstream JSON-to-DOM compilers a predictable structure with explicit
+                <code>data-role</code> insertion slots.
+            </p>
+        </section>
+
+        <section class="article-section">
+            <h2>1. The 3 Core Sections of Every Node</h2>
+            <p>
+                Whether a blueprint describes a single <code>&lt;tr&gt;</code> row or an entire searchable table, each
+                node follows the same compact shape. Optional <code>textContent</code> (or plain string entries inside
+                <code>children</code>, as in <code>bootstrapHeader</code>) supply static labels.
+            </p>
+
+            <div class="grid-3">
+                <article class="card">
+                    <span class="pill pill-blue" style="margin-bottom: 10px;">Section 1</span>
+                    <h3><code>tagName</code></h3>
+                    <p>String tag name passed to <code>document.createElement(node.tagName)</code>—for example <code>"div"</code>, <code>"table"</code>, <code>"thead"</code>, <code>"input"</code>, or <code>"header"</code>.</p>
+                </article>
+                <article class="card">
+                    <span class="pill pill-emerald" style="margin-bottom: 10px;">Section 2</span>
+                    <h3><code>attributes</code></h3>
+                    <p>Key/value map of HTML attributes including Bootstrap styling (<code>class</code>), DOM hooks (<code>id</code>), and structural slot identifiers (<code>data-role</code>).</p>
+                </article>
+                <article class="card">
+                    <span class="pill pill-violet" style="margin-bottom: 10px;">Section 3</span>
+                    <h3><code>children</code></h3>
+                    <p>Ordered array of child nodes forming the nested tree. An empty <code>[]</code> array signals where your renderer injects dynamic columns, rows, or fields.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="table-walkthrough" class="article-section">
+            <h2>2. Table Blueprint Walkthrough (<code>tableSimple</code>)</h2>
+            <p>
+                A table is a nested tree, not flat HTML. Here is how <code>tableSimple</code> in
+                <code>src/v2/spec.json</code> structures a Bootstrap table shell and leaves <code>colgroup</code>,
+                <code>tr</code> (header row), and <code>tbody</code> open as empty child slots for your app.
+            </p>
+
+            <div class="split-demo">
+                <div class="tree-visual" aria-label="Visual tree diagram of tableSimple">
+                    <div class="tree-node">
+                        <span class="tag-badge">&lt;div&gt;</span>
+                        <span class="attr-badge">data-role="table-parent" id="table-parent-id"</span>
+                    </div>
+                    <div class="tree-branch">
+                        <div class="tree-node">
+                            <span class="tag-badge">&lt;table&gt;</span>
+                            <span class="attr-badge">class="table table-hover table-striped align-middle border mb-0"</span>
+                        </div>
+                        <div class="tree-branch">
+                            <div class="tree-node">
+                                <span class="tag-badge">&lt;colgroup&gt;</span>
+                                <span class="attr-badge">data-role="table-colgroup"</span>
+                                <span class="slot-badge">children: [] (slot)</span>
+                            </div>
+                            <div class="tree-node">
+                                <span class="tag-badge">&lt;thead&gt;</span>
+                                <span class="attr-badge">class="table-dark" data-role="table-header"</span>
+                            </div>
+                            <div class="tree-branch">
+                                <div class="tree-node">
+                                    <span class="tag-badge">&lt;tr&gt;</span>
+                                    <span class="attr-badge">data-role="table-header-row"</span>
+                                    <span class="slot-badge">children: [] (slot)</span>
+                                </div>
+                            </div>
+                            <div class="tree-node">
+                                <span class="tag-badge">&lt;tbody&gt;</span>
+                                <span class="attr-badge">data-role="table-body"</span>
+                                <span class="slot-badge">children: [] (slot)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-box">
+                    <div class="preview-label">What a renderer builds from <code>tableSimple</code></div>
+                    <div class="demo-table-wrap">
+                        <table class="demo-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Blueprint</th>
+                                    <th>Slot Role</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><code>buildHeader</code></td>
+                                    <td>Fills <code>table-header-row</code></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><code>buildColGroup</code></td>
+                                    <td>Fills <code>table-colgroup</code></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><code>buildBodyTr</code></td>
+                                    <td>Fills <code>table-body</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p style="margin: 12px 0 0; font-size: 0.84rem; color: var(--muted);">
+                        Notice how <code>tableSimple</code> defines the shell once; composable sub-specs
+                        (<code>buildHeader</code>, <code>buildBodyTr</code>, <code>buildBodyCell</code>,
+                        <code>buildFooter</code>) populate its empty <code>children: []</code> slots.
+                    </p>
+                </div>
+            </div>
+
+            <div class="code-wrap">
+                <div class="code-bar">
+                    <span>src/v2/spec.json → "tableSimple"</span>
+                    <button class="copy-btn" type="button" data-copy-target="codeTableSimple">Copy JSON</button>
+                </div>
+                <pre class="code-block"><code id="codeTableSimple">{
+  "tableSimple": {
+    "tagName": "div",
+    "attributes": {
+      "data-role": "table-parent",
+      "id": "table-parent-id"
+    },
+    "children": [
+      {
+        "tagName": "table",
+        "attributes": {
+          "class": "table table-hover table-striped align-middle border mb-0",
+          "id": "table-tag-id"
+        },
+        "children": [
+          {
+            "tagName": "colgroup",
+            "attributes": { "data-role": "table-colgroup", "id": "table-colgroup-id" },
+            "children": []
+          },
+          {
+            "tagName": "thead",
+            "attributes": { "class": "table-dark", "data-role": "table-header", "id": "table-header-id" },
+            "children": [
+              {
+                "tagName": "tr",
+                "attributes": { "data-role": "table-header-row", "id": "table-header-row-id" },
+                "children": []
+              }
+            ]
+          },
+          {
+            "tagName": "tbody",
+            "attributes": { "data-role": "table-body", "id": "table-body-id" },
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="article-section">
+            <h2>3. More Blueprint Examples (<code>formBase</code> &amp; <code>buildFormFieldNative_text</code>)</h2>
+            <p>
+                Forms use the same 3-part tree plus <code>textContent</code> for headings and action buttons. Native
+                input blueprints provide 22 pre-styled Bootstrap form field variants (<code>text</code>,
+                <code>email</code>, <code>date</code>, <code>checkbox</code>, <code>file</code>, <code>submit</code>,
+                etc.).
+            </p>
+
+            <div class="grid-2">
+                <div class="code-wrap" style="margin: 0;">
+                    <div class="code-bar">
+                        <span>"formBase" (card + form slot + buttons)</span>
+                        <button class="copy-btn" type="button" data-copy-target="codeFormBase">Copy JSON</button>
+                    </div>
+                    <pre class="code-block"><code id="codeFormBase">{
+  "tagName": "div",
+  "attributes": { "class": "card shadow-sm border-0", "id": "form-base-id" },
+  "children": [
+    {
+      "tagName": "div",
+      "attributes": { "class": "card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center", "id": "form-base-header-id" },
+      "children": [
+        { "tagName": "h2", "textContent": "Data Entry Form", "attributes": { "class": "h5 fw-bold mb-0 text-dark", "id": "form-base-title-id" } }
+      ]
+    },
+    {
+      "tagName": "div",
+      "attributes": { "class": "card-body p-4", "id": "form-base-body-id" },
+      "children": [
+        { "tagName": "form", "attributes": { "id": "form-base-form-id", "data-role": "form-body" }, "children": [] }
+      ]
+    },
+    {
+      "tagName": "div",
+      "attributes": { "class": "card-footer bg-light px-4 py-3 d-flex justify-content-end gap-2", "id": "form-base-footer-id" },
+      "children": [
+        { "tagName": "button", "textContent": "Reset", "attributes": { "type": "reset", "class": "btn btn-outline-secondary", "id": "form-base-reset-button-id" } },
+        { "tagName": "button", "textContent": "Submit", "attributes": { "type": "submit", "class": "btn btn-primary", "id": "form-base-submit-button-id" } }
+      ]
+    }
+  ]
+}</code></pre>
+                </div>
+
+                <div class="code-wrap" style="margin: 0;">
+                    <div class="code-bar">
+                        <span>"buildFormFieldNative_text"</span>
+                        <button class="copy-btn" type="button" data-copy-target="codeNativeText">Copy JSON</button>
+                    </div>
+                    <pre class="code-block"><code id="codeNativeText">{
+  "tagName": "div",
+  "attributes": {
+    "class": "mb-3"
+  },
+  "children": [
+    {
+      "tagName": "label",
+      "attributes": {
+        "class": "form-label fw-semibold"
+      }
+    },
+    {
+      "tagName": "input",
+      "attributes": {
+        "class": "form-control"
+      }
+    }
+  ]
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalog-explorer" class="article-section">
+            <h2>4. Complete V2 Catalog Explorer (All 92 Blueprints)</h2>
+            <p>
+                Filter every key in <code>src/v2/spec.json</code> by family or search term. Click any key chip to
+                inspect its live JSON structure (loaded from <code>docs/json/v2/spec.json</code> when served over HTTP)
+                or jump to the <a href="./monaco.html">Monaco Gallery</a> for full syntax-highlighted browsing.
+            </p>
+
+            <div class="card">
+                <div class="explorer-controls">
+                    <input id="catalogSearch" class="search-input" type="search" placeholder="Search 92 blueprint keys (e.g. table, native, card)…" aria-label="Search blueprint keys">
+                    <div class="filter-pills" role="group" aria-label="Filter by blueprint family">
+                        <button class="filter-btn active" type="button" data-family-filter="all">All (92)</button>
+                        <button class="filter-btn" type="button" data-family-filter="tables">Tables (34)</button>
+                        <button class="filter-btn" type="button" data-family-filter="forms">Forms (37)</button>
+                        <button class="filter-btn" type="button" data-family-filter="cards">Cards (10)</button>
+                        <button class="filter-btn" type="button" data-family-filter="lists">Lists &amp; Headers (11)</button>
+                    </div>
+                </div>
+
+                <p id="catalogCount" style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">Showing 92 of 92 V2 blueprints</p>
+                <div id="catalogChipGrid" class="key-chip-grid"></div>
+
+                <div class="code-wrap" style="margin-top: 20px; margin-bottom: 0;">
+                    <div class="code-bar">
+                        <span>Preview: <strong id="inspectorKeyName" style="color: #fff;">tableSimple</strong></span>
+                        <button class="copy-btn" type="button" data-copy-target="inspectorJsonCode">Copy JSON</button>
+                    </div>
+                    <pre class="code-block" style="max-height: 360px;"><code id="inspectorJsonCode">Loading blueprint preview…</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="callout">
+            <div>
+                <h2>Want to see how <code>package.json</code> and <code>src/</code> wire this together?</h2>
+                <p>Walk through every source file, V1 vs V2 differences, and the JSON sync build script next.</p>
+            </div>
+            <a class="btn btn-primary" href="./architecture.html">Read Architecture →</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · Tree &amp; Blueprints</span>
+            <div class="footer-links">
+                <a href="./index.html">Overview</a>
+                <a href="./architecture.html">Architecture</a>
+                <a href="./monaco.html">Monaco Versions</a>
+                <a href="./usage.html">Usage</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>

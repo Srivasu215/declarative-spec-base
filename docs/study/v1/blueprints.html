@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learn the JSON shape used by declarative-spec-base UI blueprints.">
+    <title>Blueprint format · declarative-spec-base</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="./index.html"><span class="brand-mark">DS</span> declarative-spec-base</a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="./index.html">Overview</a>
+            <a class="current" href="./blueprints.html" aria-current="page">Blueprint format</a>
+            <a href="./integration.html">Using the package</a>
+        </nav>
+    </header>
+
+    <main class="article-layout">
+        <a class="back-link" href="./index.html">← Project overview</a>
+        <section class="article-hero">
+            <p class="eyebrow">The JSON contract</p>
+            <h1>A blueprint is a small tree of UI instructions.</h1>
+            <p class="hero-lede">Each named entry describes an element and, when needed, its attributes, text, and nested children. It is data—not HTML markup and not a renderer.</p>
+        </section>
+
+        <section class="article-section">
+            <h2>The basic shape</h2>
+            <p>The common fields are <code>tagName</code>, <code>attributes</code>, and <code>children</code>. A blueprint may also include <code>textContent</code>. Optional fields can be omitted when they are not needed.</p>
+            <pre class="code-block"><code>{
+  "tagName": "tr",
+  "attributes": {
+    "class": "align-middle"
+  },
+  "children": []
+}</code></pre>
+            <div class="field-grid">
+                <article class="field-card">
+                    <h3><code>tagName</code></h3>
+                    <p>The element name a renderer can create, such as <code>table</code>, <code>input</code>, or <code>tr</code>.</p>
+                </article>
+                <article class="field-card">
+                    <h3><code>attributes</code></h3>
+                    <p>An object of attribute names and values, including classes, IDs, and <code>data-role</code> markers.</p>
+                </article>
+                <article class="field-card">
+                    <h3><code>children</code></h3>
+                    <p>An ordered list of nested element descriptions. An empty list can represent a slot the consuming app fills.</p>
+                </article>
+                <article class="field-card">
+                    <h3><code>textContent</code></h3>
+                    <p>Optional text to display inside an element. It appears only on entries that need a text value.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="article-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Example · table structure</p>
+                    <h2>A table blueprint is nested, not a string of HTML</h2>
+                </div>
+                <span class="card-tag">tableSimple</span>
+            </div>
+            <p>The V2 <code>tableSimple</code> entry describes a containing <code>div</code>, then a table with a column group, header row, and body. Empty child arrays leave the data-specific cells for the renderer or app to supply.</p>
+            <pre class="code-block"><code>{
+  "tagName": "div",
+  "attributes": {
+    "data-role": "table-parent",
+    "id": "table-parent-id"
+  },
+  "children": [
+    {
+      "tagName": "table",
+      "attributes": {
+        "class": "table table-hover table-striped align-middle border mb-0",
+        "id": "table-tag-id"
+      },
+      "children": [
+        { "tagName": "colgroup", "attributes": {}, "children": [] },
+        {
+          "tagName": "thead",
+          "attributes": { "class": "table-dark", "data-role": "table-header" },
+          "children": [
+            { "tagName": "tr", "attributes": { "data-role": "table-header-row" }, "children": [] }
+          ]
+        },
+        { "tagName": "tbody", "attributes": { "data-role": "table-body" }, "children": [] }
+      ]
+    }
+  ]
+}</code></pre>
+            <p class="note"><strong>Worth knowing:</strong> identifiers and Bootstrap classes are part of these examples. Choose or adapt a blueprint to your app, and have your renderer handle data binding, events, and any ID changes it needs.</p>
+        </section>
+
+        <section class="article-section">
+            <h2>Blueprint families</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Family</th><th>Examples in V2</th><th>Typical use</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Tables &amp; search</td><td><code>tableSimple</code>, <code>tableWithSearch</code>, <code>buildBodyTr</code>, <code>buildBodyCell</code></td><td>Reusable table shells and row or cell pieces.</td></tr>
+                        <tr><td>Forms &amp; controls</td><td><code>formBase</code>, <code>buildSelect</code>, <code>buildFormFieldNative_text</code></td><td>Form layouts, select lists, and native input types.</td></tr>
+                        <tr><td>Cards &amp; accordions</td><td><code>cardSimple</code>, <code>cardWithHeader</code>, <code>accordionSimple</code></td><td>Content containers and expandable sections.</td></tr>
+                        <tr><td>Lists &amp; menus</td><td><code>listSimple</code>, <code>listGroup</code>, <code>menuCardsBase</code></td><td>List, menu, and navigation structures.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="small-note">V2 contains 92 blueprint keys; the older V1 catalog contains 93. The exported <code>meta</code> object is provided alongside the spec, not as one of those blueprint keys.</p>
+        </section>
+
+        <section class="next-card">
+            <div>
+                <p class="eyebrow">Next</p>
+                <h2>Bring a blueprint into your app</h2>
+                <p>See how the package exports the catalog and where the browser and JSON builds come from.</p>
+            </div>
+            <a class="button button-primary" href="./integration.html">Using the package <span aria-hidden="true">→</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a href="./index.html">← Project overview</a>
+        <a href="../../json/v2/spec.json">View the published V2 JSON <span aria-hidden="true">↗</span></a>
+    </footer>
+</body>
+
+</html>

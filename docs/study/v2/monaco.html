@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore every Monaco Spec Gallery version (V1 with 6 card styles and V2 with 12 card styles) for declarative-spec-base.">
+    <title>Monaco Gallery Versions · declarative-spec-base</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="./index.html">
+                <span class="brand-mark">DS</span>
+                <span>declarative-spec-base</span>
+                <span class="brand-sub">v1.2.2</span>
+            </a>
+            <nav class="site-nav" aria-label="Documentation navigation">
+                <a href="./index.html">Overview</a>
+                <a href="./tree-spec.html">Tree &amp; Blueprints</a>
+                <a href="./architecture.html">Architecture</a>
+                <a href="./usage.html">Usage</a>
+                <a class="nav-monaco current" href="./monaco.html" aria-current="page">Monaco</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="sub-hero">
+            <div class="breadcrumb">
+                <a href="./index.html">Overview</a>
+                <span>/</span>
+                <span>Monaco Versions</span>
+            </div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Interactive JSON Spec Inspector</p>
+            <h1>Explore Every Monaco Gallery Version</h1>
+            <p class="hero-lede">
+                Inside <code>docs/monaco/</code>, the repository ships two standalone versions of the 4-per-row Monaco
+                Editor gallery. Both load <code>docs/json/v2/spec.json</code> (all 92 blueprints), let you filter keys
+                in real time, switch card CSS themes, and copy formatted JSON with one click.
+            </p>
+        </section>
+
+        <section class="article-section">
+            <h2>1. Choose a Monaco Version to Launch</h2>
+            <p>
+                Start with <strong>V2</strong> for all 12 card styles and back-navigation, or open <strong>V1</strong>
+                to inspect the original 6-style layout.
+            </p>
+
+            <div class="grid-2">
+                <article class="version-card featured">
+                    <div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+                            <span class="pill pill-blue">Latest · V2</span>
+                            <span class="pill pill-emerald">12 Card Styles</span>
+                        </div>
+                        <h3 style="font-size: 1.35rem; margin-bottom: 10px;">Monaco Gallery V2</h3>
+                        <p style="color: var(--ink-soft);">
+                            Displays all 92 entries from <code>docs/json/v2/spec.json</code> 4-per-row across 12
+                            independent CSS card styles (<code>style1.css</code>–<code>style12.css</code>), with
+                            <code>Mixed Styles (1–12)</code> mode, live key search, and 1-click JSON copy.
+                        </p>
+                        <ul style="padding-left: 18px; color: var(--muted); font-size: 0.88rem; margin-bottom: 20px;">
+                            <li>Includes macOS traffic-light dots on Style 7 and footer tags on Style 5</li>
+                            <li>Auto-switches Monaco Editor between <code>vs</code> (light) and <code>vs-dark</code> (Styles 4 &amp; 8)</li>
+                            <li>Includes a <code>← Versions</code> button back to <code>docs/monaco/</code></li>
+                        </ul>
+                    </div>
+                    <div class="actions-row">
+                        <a class="btn btn-primary" href="../../monaco/v2/">Launch Monaco V2 ↗</a>
+                        <a class="btn btn-secondary" href="../../monaco/">Monaco Hub ↗</a>
+                    </div>
+                </article>
+
+                <article class="version-card">
+                    <div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+                            <span class="pill pill-slate">Previous · V1</span>
+                            <span class="pill pill-violet">6 Card Styles</span>
+                        </div>
+                        <h3 style="font-size: 1.35rem; margin-bottom: 10px;">Monaco Gallery V1</h3>
+                        <p style="color: var(--ink-soft);">
+                            The initial 4-per-row Monaco grid showcasing the first 6 standalone card designs
+                            (<code>style1.css</code>–<code>style6.css</code>), also powered by
+                            <code>docs/json/v2/spec.json</code> with live key filtering and 1-click JSON copy.
+                        </p>
+                        <ul style="padding-left: 18px; color: var(--muted); font-size: 0.88rem; margin-bottom: 20px;">
+                            <li>Supports <code>Mixed Styles (1–6)</code> or locking all 92 cards to one style</li>
+                            <li>Uses <code>vs-dark</code> theme for Style 4 (Dark IDE) and <code>vs</code> for others</li>
+                            <li>Same modular JS layout: <code>addListeners</code>, <code>business</code>, <code>monaco</code>, <code>state</code></li>
+                        </ul>
+                    </div>
+                    <div class="actions-row">
+                        <a class="btn btn-secondary" href="../../monaco/v1/">Launch Monaco V1 ↗</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="article-section">
+            <h2>2. All 12 Card Styles Across V1 &amp; V2</h2>
+            <p>
+                V1 introduces Styles 1–6; V2 keeps Styles 1–6 and adds Styles 7–12. In <code>Mixed Styles</code> mode,
+                each card cycles cleanly across the available stylesheets.
+            </p>
+
+            <div class="style-swatch-grid">
+                <div class="swatch-card">
+                    <div class="swatch-bar" style="background: #94a3b8;"></div>
+                    <strong>Style 1 · Flush</strong>
+                    <span>V1 &amp; V2 · Clean edge-to-edge card</span>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-bar" style="background: #60a5fa;"></div>
+                    <strong>Style 2 · Padded</strong>
+                    <span>V1 &amp; V2 · Framed inner editor spacing</span>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-bar" style="background: #3b82f6;"></div>
+                    <strong>Style 3 · Elevated</strong>
+                    <span>V1 &amp; V2 · Soft layered card shadow</span>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-bar" style="background: #1e293b;"></div>
+                    <strong>Style 4 · Dark IDE</strong>
+                    <span>V1 &amp; V2 · <code>vs-dark</code> Monaco theme</span>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-bar" style="background: #6366f1;"></div>
+                    <strong>Style 5 · Left Ribbon</strong>
+                    <span>V1 &amp; V2 · Accent bar + metadata footer</span>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-bar" style="background: #cbd5e1;"></div>
+                    <strong>Style 6 · Inset</strong>
+                    <span>V1 &amp; V2 · Recessed inner panel frame</span>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-bar" style="background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981);"></div>
+                    <strong>Style 7 · macOS Window</strong>
+                    <span>V2 only · Window titlebar with 3 dots</span>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-bar" style="background: #059669;"></div>
+                    <strong>Style 8 · Terminal Emerald</strong>
+                    <span>V2 only · Dark <code>vs-dark</code> + emerald accents</span>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-bar" style="background: #0284c7;"></div>
+                    <strong>Style 9 · Blueprint Dashed</strong>
+                    <span>V2 only · Technical dashed outline</span>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-bar" style="background: #d97706;"></div>
+                    <strong>Style 10 · Warm Paper</strong>
+                    <span>V2 only · Warm editorial surface tone</span>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-bar" style="background: linear-gradient(90deg, #2563eb, #7c3aed);"></div>
+                    <strong>Style 11 · Gradient Header</strong>
+                    <span>V2 only · Vibrant gradient top header</span>
+                </div>
+                <div class="swatch-card">
+                    <div class="swatch-bar" style="background: #0d9488;"></div>
+                    <strong>Style 12 · Floating Pill</strong>
+                    <span>V2 only · Rounded pill header styling</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="article-section">
+            <h2>3. How the Monaco Gallery Works Under the Hood</h2>
+            <p>
+                Both <code>docs/monaco/v1/</code> and <code>docs/monaco/v2/</code> follow the same modular browser
+                architecture without a bundler:
+            </p>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Module</th>
+                            <th>Responsibility</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>js/index.js</code></td>
+                            <td>Initializes listeners on <code>document.body</code>, fetches <code>../../json/v2/spec.json</code>, stores entries in <code>specState</code>, and calls <code>renderSpecGrid()</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>js/addListeners/</code></td>
+                            <td>Uses <code>bindings.json</code> + <code>@keshavsoft/dom-primitive-bindings</code> to bind <code>#specFilterInput</code>, <code>#styleModeSelect</code>, and <code>[data-copy-key]</code> buttons to <code>actions.js</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>js/business/renderGrid.js</code></td>
+                            <td>Renders Bootstrap grid cards and uses an <code>IntersectionObserver</code> (<code>rootMargin: "350px 0px"</code>) so Monaco Editor instances initialize lazily as you scroll.</td>
+                        </tr>
+                        <tr>
+                            <td><code>js/monaco/MonacoEditor.js</code></td>
+                            <td>Loads Monaco Editor <code>0.52.2</code> via AMD loader and creates read-only JSON editors with folding enabled and minimap disabled.</td>
+                        </tr>
+                        <tr>
+                            <td><code>js/business/copySpec.js</code></td>
+                            <td>Copies <code>JSON.stringify({ [key]: value }, null, 2)</code> to clipboard with a textarea fallback, updating the button label to <code>Copied</code>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · Monaco Versions</span>
+            <div class="footer-links">
+                <a href="./index.html">Overview</a>
+                <a href="./tree-spec.html">Tree &amp; Blueprints</a>
+                <a href="./architecture.html">Architecture</a>
+                <a href="./usage.html">Usage</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
