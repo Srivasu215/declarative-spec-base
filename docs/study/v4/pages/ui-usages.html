@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Different UI usages supported by declarative-spec-base: tables, forms, native inputs, cards, accordions, lists, menus, and headers.">
+    <title>Different UI Usages · declarative-spec-base</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark">{ }</span>
+                <span>declarative-spec-base</span>
+            </a>
+            <nav class="site-nav" aria-label="Documentation navigation">
+                <a href="../index.html">Home</a>
+                <a href="./story.html">Story</a>
+                <a href="./json-types.html">JSON Types</a>
+                <a class="current" href="./ui-usages.html" aria-current="page">UI Usages</a>
+                <a href="./examples.html">Examples</a>
+                <a href="./package-usage.html">Package</a>
+                <a href="./monaco.html">Monaco</a>
+                <a class="nav-ext nav-github" href="https://github.com/keshavsoft/declarative-spec-base" target="_blank" rel="noopener noreferrer">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                    <span>GitHub</span>
+                </a>
+                <a class="nav-ext nav-npm" href="https://www.npmjs.com/package/declarative-spec-base" target="_blank" rel="noopener noreferrer">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0v16h16V0H0zm13 13H8v-2h2V5H6v8H3V3h10v10z"/></svg>
+                    <span>npm</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="sub-hero">
+            <div class="breadcrumb"><a href="../index.html">Home</a> / Different UI Usages</div>
+            <h1>Different UI Usages Built from Base JSON</h1>
+            <p class="page-lede">
+                Each UI domain in an application—data tables, entry forms, dashboard cards, accordions, lists, and
+                headers—draws from a dedicated set of base blueprints in <code>src/v2/spec.json</code>.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Interactive UI Usage Switcher</h2>
+            <p>Pick a UI pattern and edit the sample JSON data to see the compiled JSON spec and rendered browser UI side by side.</p>
+
+            <div class="playground" data-v4-playground>
+                <div class="playground-bar">
+                    <label style="font-size:0.84rem;font-weight:700;">Choose UI Pattern:
+                        <select class="pg-select" data-pg-preset aria-label="Choose UI pattern">
+                            <option value="table">Table UI (tableSimple + buildHeader + buildBodyCell)</option>
+                            <option value="form">Form UI (formBase + buildFormFieldNative_*)</option>
+                            <option value="card">Card UI (cardWithHeader + buildCardBodyTemplate)</option>
+                            <option value="list">List UI (listGroup + buildListGroupItemTemplate)</option>
+                        </select>
+                    </label>
+                    <button class="btn btn-primary" type="button" data-pg-run style="min-height:34px;padding:5px 14px;font-size:0.82rem;">Update UI</button>
+                </div>
+                <div class="pg-grid">
+                    <div class="pg-pane">
+                        <div class="pg-title">Sample Data (Editable JSON)</div>
+                        <textarea class="pg-textarea" data-pg-data aria-label="Editable UI sample data"></textarea>
+                    </div>
+                    <div class="pg-pane">
+                        <div class="pg-title">Live Rendered UI Preview</div>
+                        <div class="dom-preview" data-pg-dom></div>
+                    </div>
+                </div>
+                <div class="pg-pane" style="border-right:0;border-bottom:0;">
+                    <div class="pg-title">Generated JSON Spec Output</div>
+                    <pre class="pg-pre" data-pg-json></pre>
+                </div>
+                <div style="padding:10px 16px;background:var(--surface-soft);border-top:1px solid var(--border);font-size:0.8rem;color:var(--muted);" data-pg-info></div>
+            </div>
+        </section>
+
+        <section id="tables-ui" class="section">
+            <h2>1. Tables &amp; Data Grids (34 Blueprints)</h2>
+            <p>
+                Different table layouts share common header, row, cell, and action button builders:
+            </p>
+            <div class="table-wrap">
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th>Blueprint Key</th>
+                            <th>UI Purpose</th>
+                            <th>Key Slots / Elements</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>tableSimple</code></td>
+                            <td>Standard striped hover table</td>
+                            <td><code>table-colgroup</code>, <code>table-header-row</code>, <code>table-body</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>tableWithSearch</code></td>
+                            <td>Table with top 3-column search toolbar</td>
+                            <td><code>search-label-slot</code>, <code>search-helper-slot</code>, <code>search-input-slot</code>, <code>table-body</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>tableWithFooter</code> / <code>tableWithSearchAndFooter</code></td>
+                            <td>Tables with footer filter row</td>
+                            <td>Adds <code>&lt;tfoot data-role="table-footer"&gt;</code> and <code>table-footer-row</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>tableHeaderOnly</code> / <code>tableBodyOnly</code> / <code>tableFooterOnly</code></td>
+                            <td>Partial table segments for incremental rendering</td>
+                            <td>Renders only <code>thead</code>, <code>tbody</code>, or <code>tfoot</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>optionsEditButtonCell</code> / <code>optionsDeleteButtonCell</code></td>
+                            <td>Row action columns (Edit / Delete / Save)</td>
+                            <td>Pre-styled Bootstrap action buttons inside <code>&lt;td&gt;</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="forms-ui" class="section">
+            <h2>2. Forms, Selects &amp; 22 Native Inputs (37 Blueprints)</h2>
+            <p>
+                Form UIs pair <code>formBase</code> or <code>formSimple</code> shells with field blueprints.
+                <code>buildSelect</code> and <code>buildDataList</code> populate options via <code>buildOption</code>,
+                while the 22 <code>buildFormFieldNative_*</code> specs cover every standard HTML input type
+                (<code>hidden</code>, <code>text</code>, <code>search</code>, <code>tel</code>, <code>url</code>,
+                <code>email</code>, <code>password</code>, <code>date</code>, <code>month</code>, <code>week</code>,
+                <code>time</code>, <code>datetime_local</code>, <code>number</code>, <code>range</code>,
+                <code>color</code>, <code>checkbox</code>, <code>radio</code>, <code>file</code>, <code>submit</code>,
+                <code>image</code>, <code>reset</code>, <code>button</code>).
+            </p>
+        </section>
+
+        <section id="cards-ui" class="section">
+            <h2>3. Cards &amp; Accordions (10 Blueprints)</h2>
+            <p>
+                Content containers include <code>cardSimple</code>, <code>cardWithHeader</code>,
+                <code>cardWithFooter</code>, and <code>cardImageTop</code> alongside <code>buildCardHeaderTemplate</code>,
+                <code>buildCardBodyTemplate</code>, and <code>buildCardFooterTemplate</code>. Collapsible panels use
+                <code>accordionSimple</code>, <code>accordionFlush</code>, and <code>buildAccordionItem</code>.
+            </p>
+        </section>
+
+        <section id="nav-ui" class="section">
+            <h2>4. Lists, Menus &amp; Bootstrap Headers (11 Blueprints)</h2>
+            <p>
+                Navigation and list layouts include <code>listSimple</code>, <code>listGroup</code>,
+                <code>listOrdered</code>, <code>menuSimple</code>, <code>menuCardsBase</code>, <code>headerBase</code>,
+                and <code>bootstrapHeader</code> (which models a dark Bootstrap navbar with Bootstrap Icons
+                <code>bi-bootstrap-fill</code>, <code>bi-house</code>, and <code>bi-table</code> plus the
+                <code>id="renderId"</code> hook).
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · UI Usages</span>
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="./story.html">Story</a>
+                <a href="./json-types.html">JSON Types</a>
+                <a href="./examples.html">Examples</a>
+                <a href="./package-usage.html">Package</a>
+                <a href="./monaco.html">Monaco</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="https://keshavsoft.github.io/json-to-tag/dist/v13/min.js"></script>
+    <script src="../app.js"></script>
+</body>
+
+</html>

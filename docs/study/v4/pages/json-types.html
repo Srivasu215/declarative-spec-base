@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore the 4 functional types of JSON blueprints inside declarative-spec-base src/v2/spec.json and search all 92 keys.">
+    <title>Different JSON Types · declarative-spec-base</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark">{ }</span>
+                <span>declarative-spec-base</span>
+            </a>
+            <nav class="site-nav" aria-label="Documentation navigation">
+                <a href="../index.html">Home</a>
+                <a href="./story.html">Story</a>
+                <a class="current" href="./json-types.html" aria-current="page">JSON Types</a>
+                <a href="./ui-usages.html">UI Usages</a>
+                <a href="./examples.html">Examples</a>
+                <a href="./package-usage.html">Package</a>
+                <a href="./monaco.html">Monaco</a>
+                <a class="nav-ext nav-github" href="https://github.com/keshavsoft/declarative-spec-base" target="_blank" rel="noopener noreferrer">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                    <span>GitHub</span>
+                </a>
+                <a class="nav-ext nav-npm" href="https://www.npmjs.com/package/declarative-spec-base" target="_blank" rel="noopener noreferrer">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0v16h16V0H0zm13 13H8v-2h2V5H6v8H3V3h10v10z"/></svg>
+                    <span>npm</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="sub-hero">
+            <div class="breadcrumb"><a href="../index.html">Home</a> / Different JSON Types</div>
+            <h1>The 4 Functional Types of JSON in <code>src/v2/spec.json</code></h1>
+            <p class="page-lede">
+                Rather than storing one single JSON format, <code>declarative-spec-base</code> provides four distinct
+                categories of base JSON structures so spec generators can assemble shells, atomic cells, item templates,
+                and native HTML form inputs.
+            </p>
+        </section>
+
+        <section id="type-shells" class="section">
+            <h2>1. Container Shells (With <code>data-role</code> Insertion Slots)</h2>
+            <p>
+                Container shells define the outer DOM hierarchy—such as <code>tableSimple</code>,
+                <code>tableWithSearch</code>, <code>formBase</code>, <code>cardSimple</code>, and
+                <code>accordionSimple</code>—with empty <code>children: []</code> arrays marked by <code>data-role</code>
+                attributes so downstream builders know exactly where to insert rows, headers, or form fields.
+            </p>
+            <div class="code-wrap">
+                <div class="code-head"><span>tableSimple — outer shell with 3 dynamic slots</span></div>
+                <pre><code>{
+  <span class="hl-key">"tagName"</span>: <span class="hl-str">"div"</span>,
+  <span class="hl-key">"attributes"</span>: { <span class="hl-key">"data-role"</span>: <span class="hl-str">"table-parent"</span>, <span class="hl-key">"id"</span>: <span class="hl-str">"table-parent-id"</span> },
+  <span class="hl-key">"children"</span>: [
+    {
+      <span class="hl-key">"tagName"</span>: <span class="hl-str">"table"</span>,
+      <span class="hl-key">"attributes"</span>: { <span class="hl-key">"class"</span>: <span class="hl-str">"table table-hover table-striped align-middle border mb-0"</span> },
+      <span class="hl-key">"children"</span>: [
+        { <span class="hl-key">"tagName"</span>: <span class="hl-str">"colgroup"</span>, <span class="hl-key">"attributes"</span>: { <span class="hl-key">"data-role"</span>: <span class="hl-str">"table-colgroup"</span> }, <span class="hl-key">"children"</span>: [] },
+        { <span class="hl-key">"tagName"</span>: <span class="hl-str">"thead"</span>, <span class="hl-key">"attributes"</span>: { <span class="hl-key">"class"</span>: <span class="hl-str">"table-dark"</span>, <span class="hl-key">"data-role"</span>: <span class="hl-str">"table-header"</span> }, <span class="hl-key">"children"</span>: [
+          { <span class="hl-key">"tagName"</span>: <span class="hl-str">"tr"</span>, <span class="hl-key">"attributes"</span>: { <span class="hl-key">"data-role"</span>: <span class="hl-str">"table-header-row"</span> }, <span class="hl-key">"children"</span>: [] }
+        ] },
+        { <span class="hl-key">"tagName"</span>: <span class="hl-str">"tbody"</span>, <span class="hl-key">"attributes"</span>: { <span class="hl-key">"data-role"</span>: <span class="hl-str">"table-body"</span> }, <span class="hl-key">"children"</span>: [] }
+      ]
+    }
+  ]
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="type-builders" class="section">
+            <h2>2. Row, Cell &amp; Control Builders</h2>
+            <p>
+                Builder JSON entries define atomic pieces stamped out repeatedly for columns, rows, cells, and action
+                controls: <code>buildHeader</code>, <code>buildColGroup</code>, <code>buildBodyTr</code>,
+                <code>buildBodyCell</code>, <code>buildFooter</code>, <code>optionsEditButtonCell</code>,
+                <code>optionsDeleteButtonCell</code>, <code>buildOption</code>, and <code>buildSelect</code>.
+            </p>
+            <div class="grid-3">
+                <div class="code-wrap" style="margin:0;">
+                    <div class="code-head"><span>buildHeader</span></div>
+                    <pre><code>{
+  "tagName": "th",
+  "attributes": {
+    "class": "py-3 px-3 fw-semibold text-uppercase small"
+  }
+}</code></pre>
+                </div>
+                <div class="code-wrap" style="margin:0;">
+                    <div class="code-head"><span>buildBodyTr</span></div>
+                    <pre><code>{
+  "tagName": "tr",
+  "attributes": {
+    "class": "align-middle"
+  },
+  "children": []
+}</code></pre>
+                </div>
+                <div class="code-wrap" style="margin:0;">
+                    <div class="code-head"><span>buildBodyCell</span></div>
+                    <pre><code>{
+  "tagName": "td",
+  "attributes": {
+    "class": "py-3 px-3 text-secondary"
+  }
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="type-templates" class="section">
+            <h2>3. Multi-Element Item Templates</h2>
+            <p>
+                Template entries combine nested elements for repeated UI items such as cards, accordions, list rows,
+                and navigation menus: <code>buildAccordionItem</code>, <code>buildCardBodyTemplate</code>,
+                <code>buildCardHeaderTemplate</code>, <code>buildCardFooterTemplate</code>,
+                <code>buildListItemTemplate</code>, <code>buildListGroupItemTemplate</code>,
+                <code>buildMenuItemTemplate</code>, and <code>buildMenuCardItemTemplate</code>.
+            </p>
+            <div class="code-wrap">
+                <div class="code-head"><span>buildListGroupItemTemplate (nested label + badge spans)</span></div>
+                <pre><code>{
+  <span class="hl-key">"tagName"</span>: <span class="hl-str">"li"</span>,
+  <span class="hl-key">"attributes"</span>: {
+    <span class="hl-key">"class"</span>: <span class="hl-str">"list-group-item d-flex justify-content-between align-items-center py-3"</span>,
+    <span class="hl-key">"data-role"</span>: <span class="hl-str">"list-group-item"</span>
+  },
+  <span class="hl-key">"children"</span>: [
+    { <span class="hl-key">"tagName"</span>: <span class="hl-str">"span"</span> },
+    { <span class="hl-key">"tagName"</span>: <span class="hl-str">"span"</span>, <span class="hl-key">"attributes"</span>: { <span class="hl-key">"class"</span>: <span class="hl-str">"badge bg-primary rounded-pill px-3 py-2"</span> } }
+  ]
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="type-native" class="section">
+            <h2>4. 22 Native HTML Input Blueprints (<code>buildFormFieldNative_*</code>)</h2>
+            <p>
+                Every native HTML input type has its own Bootstrap-wrapped base JSON blueprint—ranging from
+                <code>text</code>, <code>email</code>, <code>password</code>, <code>number</code>, and <code>date</code>
+                to <code>checkbox</code>, <code>radio</code>, <code>range</code>, <code>color</code>, <code>file</code>,
+                <code>hidden</code>, and <code>submit</code>.
+            </p>
+            <div class="code-wrap">
+                <div class="code-head"><span>buildFormFieldNative_text</span></div>
+                <pre><code>{
+  <span class="hl-key">"tagName"</span>: <span class="hl-str">"div"</span>,
+  <span class="hl-key">"attributes"</span>: { <span class="hl-key">"class"</span>: <span class="hl-str">"mb-3"</span> },
+  <span class="hl-key">"children"</span>: [
+    { <span class="hl-key">"tagName"</span>: <span class="hl-str">"label"</span>, <span class="hl-key">"attributes"</span>: { <span class="hl-key">"class"</span>: <span class="hl-str">"form-label fw-semibold"</span> } },
+    { <span class="hl-key">"tagName"</span>: <span class="hl-str">"input"</span>, <span class="hl-key">"attributes"</span>: { <span class="hl-key">"class"</span>: <span class="hl-str">"form-control"</span> } }
+  ]
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="catalog-explorer" class="section">
+            <h2>Interactive Explorer: Search All 92 JSON Blueprints</h2>
+            <p>Filter by UI category or search any key to inspect its live JSON structure from <code>docs/json/v2/spec.json</code>.</p>
+            <div class="card">
+                <div class="explorer-controls">
+                    <input id="jsonTypesSearch" class="search-input" type="search" placeholder="Search 92 keys (e.g. table, native, card, header)…" aria-label="Search JSON blueprint keys">
+                    <div class="filter-pills">
+                        <button class="filter-btn active" type="button" data-type-filter="all">All (92)</button>
+                        <button class="filter-btn" type="button" data-type-filter="tables">Tables (34)</button>
+                        <button class="filter-btn" type="button" data-type-filter="forms">Forms &amp; Inputs (37)</button>
+                        <button class="filter-btn" type="button" data-type-filter="cards">Cards &amp; Accordions (10)</button>
+                        <button class="filter-btn" type="button" data-type-filter="lists">Lists &amp; Headers (11)</button>
+                    </div>
+                </div>
+                <p id="jsonTypesCount" style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">Showing 92 of 92 JSON types</p>
+                <div id="jsonTypesChipGrid" class="chip-grid"></div>
+                <div class="code-wrap" style="margin-top:18px;margin-bottom:0;">
+                    <div class="code-head">
+                        <span>Preview: <strong id="jsonTypesPreviewKey" style="color:#fff;">tableSimple</strong></span>
+                    </div>
+                    <pre style="max-height:340px;"><code id="jsonTypesPreviewCode">Loading…</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · JSON Types</span>
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="./story.html">Story</a>
+                <a href="./ui-usages.html">UI Usages</a>
+                <a href="./examples.html">Examples</a>
+                <a href="./package-usage.html">Package</a>
+                <a href="./monaco.html">Monaco</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../app.js"></script>
+</body>
+
+</html>

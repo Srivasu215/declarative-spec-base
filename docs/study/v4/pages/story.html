@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The full story behind declarative-spec-base: why it exists, how it separates UI structure from rendering, and how it delivers JSON.">
+    <title>Story · declarative-spec-base</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark">{ }</span>
+                <span>declarative-spec-base</span>
+            </a>
+            <nav class="site-nav" aria-label="Documentation navigation">
+                <a href="../index.html">Home</a>
+                <a class="current" href="./story.html" aria-current="page">Story</a>
+                <a href="./json-types.html">JSON Types</a>
+                <a href="./ui-usages.html">UI Usages</a>
+                <a href="./examples.html">Examples</a>
+                <a href="./package-usage.html">Package</a>
+                <a href="./monaco.html">Monaco</a>
+                <a class="nav-ext nav-github" href="https://github.com/keshavsoft/declarative-spec-base" target="_blank" rel="noopener noreferrer">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                    <span>GitHub</span>
+                </a>
+                <a class="nav-ext nav-npm" href="https://www.npmjs.com/package/declarative-spec-base" target="_blank" rel="noopener noreferrer">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0v16h16V0H0zm13 13H8v-2h2V5H6v8H3V3h10v10z"/></svg>
+                    <span>npm</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="sub-hero">
+            <div class="breadcrumb"><a href="../index.html">Home</a> / Story</div>
+            <h1>The Story Behind <code>declarative-spec-base</code></h1>
+            <p class="page-lede">
+                Why storing different UI JSON structures separately from rendering logic makes web interfaces easier to
+                generate, share, and maintain.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>1. Why We Need Base JSON Structures</h2>
+            <p>
+                When building web applications, teams create many kinds of interfaces—tables, search bars, forms, input
+                fields, cards, accordions, lists, menus, and navigation headers. Writing each HTML structure from scratch
+                on every page leads to duplicated markup, inconsistent Bootstrap classes, and tight coupling to JavaScript
+                templates.
+            </p>
+            <p>
+                <strong>declarative-spec-base</strong> solves this by storing <strong>92 ready-made base JSON
+                blueprints</strong> inside <code>src/v2/spec.json</code>. Each key provides a different type of JSON
+                structure tailored for UI generation—from complete table and form shells down to individual rows, cells,
+                buttons, and 22 native HTML input types—formatted consistently with <code>tagName</code>,
+                <code>attributes</code>, and <code>children</code>.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>2. Fixed Blueprints Ready for Dynamic Data</h2>
+            <p>
+                In <code>src/v2/spec.json</code>, every blueprint captures the fixed HTML hierarchy and styling classes
+                while leaving dynamic parts open via empty <code>children: []</code> arrays and <code>data-role</code>
+                markers (such as <code>table-header-row</code>, <code>table-body</code>, <code>form-body</code>, and
+                <code>card-body</code>). Because V2 removes all <code>${...}</code> placeholder strings, downstream
+                compilers and generators receive clean base JSON objects with zero template syntax coupling.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>3. How the Repository Delivers These JSON Structures</h2>
+            <div class="grid-2">
+                <article class="card">
+                    <h3>Package &amp; Browser Global</h3>
+                    <p>
+                        <code>src/index.js</code> exports <code>src/v2/index.js</code> as an ES module, while
+                        <code>docs/dist/v2/min.js</code> registers <code>window.ks.declarative.spec.base</code> for
+                        script-tag usage in browsers.
+                    </p>
+                </article>
+                <article class="card">
+                    <h3>Synced JSON &amp; Monaco Gallery</h3>
+                    <p>
+                        <code>scripts/sync-latest-json.mjs</code> syncs the newest version to
+                        <code>docs/json/v2/spec.json</code>, and <code>docs/monaco/</code> lets developers search and
+                        copy any blueprint in one click.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <p><a class="btn btn-primary" href="./json-types.html">Explore All 92 JSON Types →</a></p>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · Story</span>
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="./json-types.html">JSON Types</a>
+                <a href="./ui-usages.html">UI Usages</a>
+                <a href="./examples.html">Examples</a>
+                <a href="./package-usage.html">Package</a>
+                <a href="./monaco.html">Monaco</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../app.js"></script>
+</body>
+
+</html>

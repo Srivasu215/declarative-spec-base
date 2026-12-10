@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="How to use declarative-spec-base via ES modules, browser bundles, raw JSON, and @keshavsoft/json-to-tag.">
+    <title>Package Usage &amp; Pipeline · declarative-spec-base</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark">{ }</span>
+                <span>declarative-spec-base</span>
+            </a>
+            <nav class="site-nav" aria-label="Documentation navigation">
+                <a href="../index.html">Home</a>
+                <a href="./story.html">Story</a>
+                <a href="./json-types.html">JSON Types</a>
+                <a href="./ui-usages.html">UI Usages</a>
+                <a href="./examples.html">Examples</a>
+                <a class="current" href="./package-usage.html" aria-current="page">Package</a>
+                <a href="./monaco.html">Monaco</a>
+                <a class="nav-ext nav-github" href="https://github.com/keshavsoft/declarative-spec-base" target="_blank" rel="noopener noreferrer">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                    <span>GitHub</span>
+                </a>
+                <a class="nav-ext nav-npm" href="https://www.npmjs.com/package/declarative-spec-base" target="_blank" rel="noopener noreferrer">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0v16h16V0H0zm13 13H8v-2h2V5H6v8H3V3h10v10z"/></svg>
+                    <span>npm</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="sub-hero">
+            <div class="breadcrumb"><a href="../index.html">Home</a> / Package &amp; Pipeline</div>
+            <h1>How <code>declarative-spec-base</code> Packages, Syncs &amp; Connects to <code>json-to-tag</code></h1>
+            <p class="page-lede">
+                Inspect <code>package.json</code> (v<code>1.2.2</code>), <code>src/index.js</code>, global registration
+                in <code>src/v2/register.js</code>, and the JSON sync build script.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>1. Three Ways to Load the Base JSON Specs</h2>
+            <div class="grid-3">
+                <article class="card">
+                    <span class="pill pill-blue">Method 1</span>
+                    <h3>ES Module</h3>
+                    <p><code>src/index.js</code> re-exports <code>./v2/index.js</code> as the default catalog plus named <code>{ spec, meta }</code>.</p>
+                </article>
+                <article class="card">
+                    <span class="pill pill-emerald">Method 2</span>
+                    <h3>Browser Bundle</h3>
+                    <p><code>docs/dist/v2/min.js</code> executes <code>registerGlobal(spec)</code>, setting <code>window.ks.declarative.spec.base</code>.</p>
+                </article>
+                <article class="card">
+                    <span class="pill pill-violet">Method 3</span>
+                    <h3>Synced JSON</h3>
+                    <p><code>scripts/sync-latest-json.mjs</code> copies the highest <code>src/vN/*.json</code> to <a href="../../../json/v2/spec.json">docs/json/v2/spec.json ↗</a>.</p>
+                </article>
+            </div>
+
+            <div class="code-wrap">
+                <div class="code-head"><span>ES Module + @keshavsoft/json-to-tag Integration</span></div>
+                <pre><code><span class="hl-kw">import</span> baseSpecs, { meta } <span class="hl-kw">from</span> <span class="hl-str">"declarative-spec-base"</span>;
+<span class="hl-kw">import</span> { buildSpecElement } <span class="hl-kw">from</span> <span class="hl-str">"@keshavsoft/json-to-tag"</span>;
+
+<span class="hl-com">// 1. Clone a base blueprint so the shared catalog stays pure</span>
+<span class="hl-kw">const</span> cardSpec = structuredClone(baseSpecs.cardSimple);
+
+<span class="hl-com">// 2. Populate the data-role="card-body" children slot</span>
+cardSpec.children[0].children.push({
+  tagName: <span class="hl-str">"p"</span>,
+  textContent: <span class="hl-str">`Loaded spec version ${meta.version}`</span>
+});
+
+<span class="hl-com">// 3. Compile JSON -> live DOM via @keshavsoft/json-to-tag</span>
+<span class="hl-kw">const</span> cardDom = buildSpecElement({ inSpec: cardSpec });
+document.body.appendChild(cardDom);</code></pre>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>2. Browser CDN / Script Bundle Usage</h2>
+            <div class="code-wrap">
+                <div class="code-head"><span>Browser Global Setup</span></div>
+                <pre><code>&lt;<span class="hl-tag">script</span> <span class="hl-attr">type</span>=<span class="hl-str">"module"</span> <span class="hl-attr">src</span>=<span class="hl-str">"https://keshavsoft.github.io/declarative-spec-base/dist/v2/min.js"</span>&gt;&lt;/<span class="hl-tag">script</span>&gt;
+&lt;<span class="hl-tag">script</span> <span class="hl-attr">type</span>=<span class="hl-str">"module"</span> <span class="hl-attr">src</span>=<span class="hl-str">"https://keshavsoft.github.io/json-to-tag/dist/v13/min.js"</span>&gt;&lt;/<span class="hl-tag">script</span>&gt;
+&lt;<span class="hl-tag">script</span> <span class="hl-attr">type</span>=<span class="hl-str">"module"</span>&gt;
+  <span class="hl-kw">const</span> { meta, data: baseSpecs } = window.ks.declarative.spec.base;
+  <span class="hl-kw">const</span> { buildSpecElement } = window.ks.jsonToTag;
+
+  <span class="hl-kw">const</span> tableEl = buildSpecElement({ inSpec: baseSpecs.tableSimple });
+  document.body.appendChild(tableEl);
+&lt;/<span class="hl-tag">script</span>&gt;</code></pre>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>3. Build &amp; Sync Commands (<code>package.json</code>)</h2>
+            <div class="code-wrap">
+                <div class="code-head"><span>npm scripts</span></div>
+                <pre><code><span class="hl-com"># Build browser bundles (docs/dist/min.js & docs/dist/v2/min.js) and sync JSON</span>
+npm run build
+
+<span class="hl-com"># Sync highest src/vN/*.json to docs/json/vN/</span>
+npm run build:json</code></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · Package &amp; Pipeline</span>
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="./story.html">Story</a>
+                <a href="./json-types.html">JSON Types</a>
+                <a href="./ui-usages.html">UI Usages</a>
+                <a href="./examples.html">Examples</a>
+                <a href="./monaco.html">Monaco</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../app.js"></script>
+</body>
+
+</html>

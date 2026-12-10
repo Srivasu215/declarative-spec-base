@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="How package.json, src/index.js, browser bundles, and scripts/sync-latest-json.mjs work.">
+    <title>Package &amp; Build Flow · declarative-spec-base</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../index.html">declarative-spec-base</a>
+            <nav class="site-nav" aria-label="Documentation navigation">
+                <a href="../index.html">Story</a>
+                <a href="./example.html">Simple Example</a>
+                <a href="./blueprints.html">Blueprints</a>
+                <a href="./methods.html">Methods</a>
+                <a class="current" href="./integration.html" aria-current="page">Package</a>
+                <a href="./monaco.html">Monaco</a>
+                <a class="nav-ext nav-github" href="https://github.com/keshavsoft/declarative-spec-base" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                    <span>GitHub</span>
+                </a>
+                <a class="nav-ext nav-npm" href="https://www.npmjs.com/package/declarative-spec-base" target="_blank" rel="noopener noreferrer" aria-label="npm package">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0v16h16V0H0zm13 13H8v-2h2V5H6v8H3V3h10v10z"/></svg>
+                    <span>npm</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <div class="breadcrumb"><a href="../index.html">Story</a> / Package &amp; Build Flow</div>
+        <h1 class="page-title">Package Exports, Bundles &amp; JSON Sync</h1>
+        <p class="page-lede">
+            <code>package.json</code> (version <code>1.2.2</code>) points to <code>src/index.js</code>, which
+            re-exports <code>src/v2/index.js</code> as the active blueprint catalog.
+        </p>
+
+        <section class="section">
+            <h2>1. Import as an ES Module</h2>
+            <pre class="code-block"><code>import spec, { meta } from "declarative-spec-base";
+
+console.log(meta.version);              // "1.8.1"
+console.log(Object.keys(spec).length);  // 92</code></pre>
+        </section>
+
+        <section class="section">
+            <h2>2. Load via Browser Bundle or Raw JSON</h2>
+            <p>
+                <code>src/v2/register.js</code> registers the catalog on <code>globalThis.ks.declarative.spec.base</code>
+                as <code>{ meta, data: spec }</code> when loaded via <code>docs/dist/v2/min.js</code> or
+                <code>docs/dist/min.js</code>.
+            </p>
+            <pre class="code-block"><code>const { meta, data } = window.ks.declarative.spec.base;</code></pre>
+            <p>
+                To consume the raw specification file directly over HTTP, fetch
+                <a href="../../../json/v2/spec.json">docs/json/v2/spec.json</a>.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>3. Build &amp; Sync Scripts</h2>
+            <p>
+                Running <code>npm run build</code> invokes <code>@keshavsoft/build-cli</code> to generate browser bundles
+                and runs <code>scripts/sync-latest-json.mjs</code>, which detects the highest <code>src/vN</code>
+                directory (<code>v2</code>) and copies its JSON files into <code>docs/json/v2/</code>.
+            </p>
+            <pre class="code-block"><code>npm run build
+npm run build:json</code></pre>
+        </section>
+
+        <p><a class="btn btn-primary" href="./monaco.html">Explore Monaco Versions →</a></p>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · Study V3</span>
+            <a href="../../../dist/v2/min.js">View Browser Bundle ↗</a>
+        </div>
+    </footer>
+</body>
+
+</html>

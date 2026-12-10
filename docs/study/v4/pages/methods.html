@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Different methods to consume and work with declarative-spec-base blueprints across JavaScript, browsers, JSON pipelines, and Monaco galleries.">
+    <title>Usage Methods · declarative-spec-base</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../index.html">declarative-spec-base</a>
+            <nav class="site-nav" aria-label="Documentation navigation">
+                <a href="../index.html">Story</a>
+                <a href="./example.html">Simple Example</a>
+                <a href="./blueprints.html">Blueprints</a>
+                <a class="current" href="./methods.html" aria-current="page">Methods</a>
+                <a href="./integration.html">Package</a>
+                <a href="./monaco.html">Monaco</a>
+                <a class="nav-ext nav-github" href="https://github.com/keshavsoft/declarative-spec-base" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                    <span>GitHub</span>
+                </a>
+                <a class="nav-ext nav-npm" href="https://www.npmjs.com/package/declarative-spec-base" target="_blank" rel="noopener noreferrer" aria-label="npm package">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0v16h16V0H0zm13 13H8v-2h2V5H6v8H3V3h10v10z"/></svg>
+                    <span>npm</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <div class="breadcrumb"><a href="../index.html">Story</a> / Usage Methods</div>
+        <h1 class="page-title">Different Methods to Use This Repository</h1>
+        <p class="page-lede">
+            Depending on whether you are building a bundled web app, a plain HTML page, a backend tool, or inspecting
+            blueprints manually, <code>declarative-spec-base</code> supports multiple integration methods from the same
+            catalog.
+        </p>
+
+        <section class="section">
+            <h2>1. Quick Comparison of All Methods</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Source / Entry</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ES Module Import</strong></td>
+                            <td><code>src/index.js</code></td>
+                            <td>Modern Node.js, Vite, or bundled frontend apps.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Browser Script Global</strong></td>
+                            <td><code>docs/dist/v2/min.js</code></td>
+                            <td>Static HTML pages without a build step.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Direct JSON Fetch</strong></td>
+                            <td><code>docs/json/v2/spec.json</code></td>
+                            <td>Runtime HTTP loading or non-JavaScript tooling.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DOM Compiler Rendering</strong></td>
+                            <td>Any recursive renderer</td>
+                            <td>Turning <code>{ tagName, attributes, children }</code> into live DOM nodes.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Monaco Visual Copy</strong></td>
+                            <td><code>docs/monaco/v2/</code></td>
+                            <td>Searching, previewing, and copying single JSON specs by hand.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Version Selection</strong></td>
+                            <td><code>src/v1/</code> or <code>src/v2/</code></td>
+                            <td>Choosing the active 92-key catalog (V2) or legacy 93-key catalog (V1).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>2. Method A — ES Module Import (Node &amp; Bundlers)</h2>
+            <p>
+                Import the default export for all 92 V2 blueprints, or pull named exports <code>spec</code> and
+                <code>meta</code> directly from the package entry (<code>src/index.js</code> → <code>src/v2/index.js</code>).
+            </p>
+            <pre class="code-block"><code>import spec, { meta } from "declarative-spec-base";
+
+const tableSpec = spec.tableSimple;
+const formSpec = spec.formBase;
+
+console.log(meta.name, meta.version); // "declarative-spec", "1.8.1"</code></pre>
+        </section>
+
+        <section class="section">
+            <h2>3. Method B — Plain Browser Script (<code>window.ks</code> Global)</h2>
+            <p>
+                When you do not want a bundler, load the compiled browser bundle from <code>docs/dist/v2/min.js</code>
+                (or <code>docs/dist/min.js</code>). <code>src/v2/register.js</code> automatically exposes the catalog on
+                <code>globalThis.ks.declarative.spec.base</code>.
+            </p>
+            <pre class="code-block"><code>&lt;script src="https://keshavsoft.github.io/declarative-spec-base/dist/v2/min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const { meta, data } = window.ks.declarative.spec.base;
+  console.log(meta.version, Object.keys(data).length); // "1.8.1", 92
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <section class="section">
+            <h2>4. Method C — Fetch Raw JSON Contract</h2>
+            <p>
+                Use <code>fetch()</code> in the browser (just as <code>docs/monaco/v2/js/index.js</code> does) or read
+                the synced JSON file from any script or language. Run <code>npm run build:json</code> to keep
+                <code>docs/json/v2/spec.json</code> synced with the newest <code>src/vN/</code> folder.
+            </p>
+            <pre class="code-block"><code>const response = await fetch("../../../json/v2/spec.json");
+const specs = await response.json();
+
+console.log(specs.bootstrapHeader);</code></pre>
+        </section>
+
+        <section class="section">
+            <h2>5. Method D — Render Blueprints Dynamically into DOM</h2>
+            <p>
+                Once loaded by any method above, pass a blueprint object into a small recursive DOM builder in your
+                application and populate its empty <code>data-role</code> slots with live data.
+            </p>
+            <pre class="code-block"><code>function buildDomFromSpec(node) {
+  if (typeof node === "string") return document.createTextNode(node);
+
+  const element = document.createElement(node.tagName);
+
+  if (node.attributes) {
+    for (const [attr, val] of Object.entries(node.attributes)) {
+      element.setAttribute(attr, val);
+    }
+  }
+
+  if (node.textContent !== undefined) {
+    element.textContent = node.textContent;
+  }
+
+  if (Array.isArray(node.children)) {
+    for (const child of node.children) {
+      element.appendChild(buildDomFromSpec(child));
+    }
+  }
+
+  return element;
+}
+
+const tableRoot = buildDomFromSpec(specs.tableSimple);
+const bodySlot = tableRoot.querySelector('[data-role="table-body"]');</code></pre>
+        </section>
+
+        <section class="section">
+            <h2>6. Method E — Inspect &amp; Copy via Monaco Galleries</h2>
+            <p>
+                For manual exploration without writing code, open <a href="./monaco.html">Monaco Versions</a> to filter
+                all 92 blueprints, preview their JSON in Monaco Editor, and copy individual entries as
+                <code>{ "key": { ... } }</code>.
+            </p>
+        </section>
+
+        <p><a class="btn btn-primary" href="./monaco.html">Explore Monaco Versions →</a></p>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · Study V3</span>
+            <a href="../index.html">← Back to Story</a>
+        </div>
+    </footer>
+</body>
+
+</html>

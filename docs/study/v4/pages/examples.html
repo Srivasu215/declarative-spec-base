@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Real JSON examples comparing declarative-spec-base (token-free) and declarative-spec (tokenized) plus hydrated output for json-to-tag.">
+    <title>Examples &amp; Comparisons · declarative-spec-base</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark">{ }</span>
+                <span>declarative-spec-base</span>
+            </a>
+            <nav class="site-nav" aria-label="Documentation navigation">
+                <a href="../index.html">Home</a>
+                <a href="./story.html">Story</a>
+                <a href="./json-types.html">JSON Types</a>
+                <a href="./ui-usages.html">UI Usages</a>
+                <a class="current" href="./examples.html" aria-current="page">Examples</a>
+                <a href="./package-usage.html">Package</a>
+                <a href="./monaco.html">Monaco</a>
+                <a class="nav-ext nav-github" href="https://github.com/keshavsoft/declarative-spec-base" target="_blank" rel="noopener noreferrer">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                    <span>GitHub</span>
+                </a>
+                <a class="nav-ext nav-npm" href="https://www.npmjs.com/package/declarative-spec-base" target="_blank" rel="noopener noreferrer">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0v16h16V0H0zm13 13H8v-2h2V5H6v8H3V3h10v10z"/></svg>
+                    <span>npm</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="sub-hero">
+            <div class="breadcrumb"><a href="../index.html">Home</a> / Examples</div>
+            <h1>Real Examples: Base JSON → Hydrated Spec → DOM</h1>
+            <p class="page-lede">
+                Compare actual entries from <code>declarative-spec-base</code> (<code>src/v2/spec.json</code>) against
+                <code>declarative-spec</code> (<code>src/v8/spec.json</code>), and see how they hydrate into final JSON
+                for <code>@keshavsoft/json-to-tag</code>.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>1. Table Cell &amp; Header Example (<code>buildHeader</code> + <code>buildBodyCell</code>)</h2>
+            <p>
+                <code>declarative-spec-base</code> keeps the clean element and Bootstrap classes without placeholders;
+                <code>declarative-spec</code> embeds <code>${columnName}</code> and <code>${rowValue}</code> tokens.
+            </p>
+            <div class="grid-3">
+                <div class="code-wrap" style="margin:0;">
+                    <div class="code-head"><span>declarative-spec-base (v2)</span></div>
+                    <pre><code>{
+  "buildHeader": {
+    "tagName": "th",
+    "attributes": {
+      "class": "py-3 px-3 fw-semibold text-uppercase small"
+    }
+  }
+}</code></pre>
+                </div>
+                <div class="code-wrap" style="margin:0;">
+                    <div class="code-head"><span>declarative-spec (v8)</span></div>
+                    <pre><code>{
+  "buildHeader": {
+    "tagName": "th",
+    <span class="hl-tok">"textContent": "${columnName}"</span>,
+    "attributes": {
+      "class": "py-3 px-3 fw-semibold text-uppercase small"
+    }
+  }
+}</code></pre>
+                </div>
+                <div class="code-wrap" style="margin:0;">
+                    <div class="code-head"><span>Hydrated JSON for json-to-tag</span></div>
+                    <pre><code>{
+  "tagName": "th",
+  "textContent": "Customer",
+  "attributes": {
+    "class": "py-3 px-3 fw-semibold text-uppercase small"
+  }
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>2. Native Input Field Example (<code>buildFormFieldNative_text</code>)</h2>
+            <div class="grid-2">
+                <div class="code-wrap" style="margin:0;">
+                    <div class="code-head"><span>Base JSON (src/v2/spec.json)</span></div>
+                    <pre><code>{
+  "tagName": "div",
+  "attributes": { "class": "mb-3" },
+  "children": [
+    {
+      "tagName": "label",
+      "attributes": { "class": "form-label fw-semibold" }
+    },
+    {
+      "tagName": "input",
+      "attributes": { "class": "form-control" }
+    }
+  ]
+}</code></pre>
+                </div>
+                <div class="code-wrap" style="margin:0;">
+                    <div class="code-head"><span>Hydrated JSON + Programmatic Assignment</span></div>
+                    <pre><code><span class="hl-kw">const</span> field = structuredClone(spec.buildFormFieldNative_text);
+field.children[0].textContent = <span class="hl-str">"Full Name"</span>;
+field.children[0].attributes.for = <span class="hl-str">"fullName"</span>;
+field.children[1].attributes.type = <span class="hl-str">"text"</span>;
+field.children[1].attributes.id = <span class="hl-str">"fullName"</span>;
+field.children[1].attributes.placeholder = <span class="hl-str">"Enter full name"</span>;</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>3. Table Footer Filter Input (<code>buildFooter</code>) &amp; Action Cell (<code>buttonCell</code>)</h2>
+            <div class="grid-2">
+                <div class="code-wrap" style="margin:0;">
+                    <div class="code-head"><span>buildFooter (src/v2/spec.json)</span></div>
+                    <pre><code>{
+  "tagName": "td",
+  "children": [
+    {
+      "tagName": "input",
+      "attributes": {
+        "type": "text",
+        "class": "form-control"
+      }
+    }
+  ]
+}</code></pre>
+                </div>
+                <div class="code-wrap" style="margin:0;">
+                    <div class="code-head"><span>buttonCell (src/v2/spec.json)</span></div>
+                    <pre><code>{
+  "tagName": "td",
+  "attributes": { "class": "py-2 px-3 text-center" },
+  "children": [
+    {
+      "tagName": "button",
+      "attributes": { "class": "btn btn-primary btn-sm" }
+    }
+  ]
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>4. Bootstrap Navigation Header (<code>bootstrapHeader</code>)</h2>
+            <p>
+                Demonstrates mixed child nodes (element objects plus plain text strings <code>"Home"</code> and
+                <code>"Render"</code>) and the <code>id="renderId"</code> binding hook:
+            </p>
+            <div class="code-wrap">
+                <div class="code-head"><span>bootstrapHeader (nav item excerpt from src/v2/spec.json)</span></div>
+                <pre><code>{
+  "tagName": "li",
+  "children": [
+    {
+      "tagName": "a",
+      "attributes": {
+        "href": "#",
+        "class": "nav-link text-white text-center",
+        "id": "renderId",
+        "role": "button"
+      },
+      "children": [
+        { "tagName": "i", "attributes": { "class": "bi bi-table fs-4 d-block mx-auto mb-1", "aria-hidden": "true" } },
+        "Render"
+      ]
+    }
+  ]
+}</code></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · Examples</span>
+            <div class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="./story.html">Story</a>
+                <a href="./json-types.html">JSON Types</a>
+                <a href="./ui-usages.html">UI Usages</a>
+                <a href="./package-usage.html">Package</a>
+                <a href="./monaco.html">Monaco</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../app.js"></script>
+</body>
+
+</html>
