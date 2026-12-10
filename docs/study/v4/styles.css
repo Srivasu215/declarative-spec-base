@@ -186,24 +186,30 @@ code {
 .page-main {
     width: min(1160px, calc(100% - 40px));
     margin: 0 auto;
-    padding: 28px 0 64px;
+    padding: 20px 0 48px;
 }
 
 /* Story Hero */
 .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(270px, 0.78fr);
-    gap: 32px;
-    align-items: center;
-    padding: clamp(24px, 3.5vw, 38px);
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr);
+    gap: 28px;
+    align-items: stretch;
+    padding: 26px 32px;
     margin-bottom: 24px;
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    background:
-        radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.055), transparent 46%),
-        radial-gradient(circle at 100% 100%, rgba(5, 150, 105, 0.055), transparent 44%),
-        #ffffff;
+    background: #ffffff;
     box-shadow: var(--shadow-sm);
+}
+
+.plain-kicker {
+    margin: 0 0 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
 }
 
 .eyebrow {
@@ -246,10 +252,20 @@ p {
 }
 
 .story-passage p {
-    margin: 0 0 14px;
+    margin: 0 0 16px;
     color: var(--ink-body);
-    font-size: 0.98rem;
-    line-height: 1.72;
+    font-size: 1rem;
+    line-height: 1.78;
+}
+
+.story-passage code,
+.flow-step code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 0.94em;
+    font-weight: 500;
 }
 
 .story-passage p:last-child {
@@ -303,13 +319,31 @@ p {
 
 /* Flow Visual Card */
 .flow-panel {
-    padding: 20px;
+    padding: 16px;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     background: #ffffff;
-    box-shadow: var(--shadow-md);
-    display: grid;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     gap: 10px;
+}
+
+.flow-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    flex: 1;
+}
+
+.flow-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 2px;
 }
 
 .flow-panel-title {
@@ -318,11 +352,36 @@ p {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--muted);
-    margin-bottom: 2px;
+}
+
+.panel-top-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-body);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.panel-top-link:hover {
+    color: var(--ink);
+}
+
+.more-link {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.more-link:hover {
+    color: var(--blue-dark);
 }
 
 .flow-step {
-    padding: 12px 14px;
+    padding: 10px 12px;
     border: 1px solid var(--border);
     border-radius: 10px;
     background: var(--surface-soft);
@@ -340,13 +399,15 @@ p {
 
 .flow-step strong {
     display: block;
-    font-size: 0.86rem;
+    font-size: 0.82rem;
+    margin-bottom: 3px;
     color: var(--ink);
 }
 
 .flow-step span {
     display: block;
-    font-size: 0.8rem;
+    font-size: 0.74rem;
+    line-height: 1.42;
     color: var(--ink-body);
 }
 
@@ -895,7 +956,8 @@ a.card:hover,
         padding: 10px 0;
     }
 
-    .grid-4 {
+    .grid-4,
+    .flow-steps-grid {
         grid-template-columns: 1fr;
     }
 

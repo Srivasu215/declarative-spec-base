@@ -52,53 +52,44 @@
     <main class="page-main">
         <section class="hero">
             <div>
-                <p class="eyebrow"><span class="eyebrow-dot"></span> declarative-spec-base</p>
-                <h1>Different JSON structures for every UI component.</h1>
+                <p class="plain-kicker">declarative-spec-base</p>
                 <div class="story-passage">
                     <p>
-                        <strong>declarative-spec-base</strong> provides <strong>92 reusable JSON structures</strong>
-                        inside
-                        <code>spec.json</code>. Each key gives you a ready-made JSON definition for a specific
-                        UI element or container—such as a table shell (<code>tableSimple</code>), table row
-                        (<code>buildBodyTr</code>), form layout (<code>formBase</code>), native input field
-                        (<code>buildFormFieldNative_*</code>), card (<code>cardSimple</code>), accordion, list, menu, or
-                        Bootstrap header.
+                        declarative-spec-base provides 92 reusable JSON structures inside spec.json. Each key
+                        gives you a ready-made JSON definition for a specific UI element or container—such as a table
+                        shell (tableSimple), table row (buildBodyTr), form layout (formBase), native input field
+                        (buildFormFieldNative_*), card (cardSimple), accordion, list, menu, or Bootstrap header.
                     </p>
                     <p>
-                        Every structure describes the element's <code>tagName</code>, <code>attributes</code>, and
-                        <code>children</code> as pure JSON data, giving you clean, consistent base blueprints to
-                        inspect,
-                        import, or generate UI specifications from.
+                        Every structure describes the element's tagName, attributes, and children as pure JSON data,
+                        giving you clean, consistent base blueprints to inspect, import, or generate UI specifications
+                        from without writing repetitive HTML markup. <a class="more-link" href="./pages/story.html">More →</a>
                     </p>
-                </div>
-                <div class="actions-row">
-                    <a class="btn btn-primary" href="./pages/json-types.html">Explore 92 JSON Types →</a>
-                    <a class="btn" href="./pages/story.html">Read Story</a>
-                    <a class="btn" href="./pages/ui-usages.html">See UI Usages</a>
                 </div>
             </div>
 
             <aside class="flow-panel" aria-label="What declarative-spec-base gives you">
-                <div class="flow-panel-title">JSON Structures Provided (92)</div>
-                <div class="flow-step highlight-blue">
-                    <strong>Tables &amp; Search (34)</strong>
-                    <span><code>tableSimple</code>, <code>tableWithSearch</code>, <code>buildHeader</code>,
-                        <code>buildBodyTr</code>, <code>buildBodyCell</code></span>
+                <div class="flow-panel-head">
+                    <span class="flow-panel-title">JSON Structures Provided (92)</span>
+                    <a class="panel-top-link" href="./pages/json-types.html">Explore 92 JSON Types →</a>
                 </div>
-                <div class="flow-step">
-                    <strong>Forms &amp; Native Inputs (37)</strong>
-                    <span><code>formBase</code>, <code>buildSelect</code>, <code>buildDataList</code>, 22
-                        <code>buildFormFieldNative_*</code></span>
-                </div>
-                <div class="flow-step">
-                    <strong>Cards &amp; Accordions (10)</strong>
-                    <span><code>cardSimple</code>, <code>cardWithHeader</code>, <code>cardImageTop</code>,
-                        <code>accordionSimple</code></span>
-                </div>
-                <div class="flow-step highlight-emerald">
-                    <strong>Lists, Menus &amp; Headers (11)</strong>
-                    <span><code>listSimple</code>, <code>listGroup</code>, <code>menuCardsBase</code>,
-                        <code>bootstrapHeader</code></span>
+                <div class="flow-steps-grid">
+                    <div class="flow-step">
+                        <strong>Tables &amp; Search (34)</strong>
+                        <span>tableSimple, tableWithSearch, buildHeader, buildBodyTr, buildBodyCell</span>
+                    </div>
+                    <div class="flow-step">
+                        <strong>Forms &amp; Native Inputs (37)</strong>
+                        <span>formBase, buildSelect, buildDataList, 22 buildFormFieldNative_*</span>
+                    </div>
+                    <div class="flow-step">
+                        <strong>Cards &amp; Accordions (10)</strong>
+                        <span>cardSimple, cardWithHeader, cardImageTop, accordionSimple</span>
+                    </div>
+                    <div class="flow-step">
+                        <strong>Lists, Menus &amp; Headers (11)</strong>
+                        <span>listSimple, listGroup, menuCardsBase, bootstrapHeader</span>
+                    </div>
                 </div>
             </aside>
         </section>
