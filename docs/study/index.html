@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Version-by-version study documentation index for declarative-spec-base, starting with the latest version.">
+    <title>Study Documentation Versions · declarative-spec-base</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #ffffff;
+            --surface-soft: #f8fafc;
+            --ink: #0f172a;
+            --ink-body: #334155;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --blue: #2563eb;
+            --blue-dark: #1d4ed8;
+            --blue-soft: #eff6ff;
+            --blue-border: #bfdbfe;
+            --emerald: #059669;
+            --emerald-soft: #ecfdf5;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--blue-dark);
+        }
+
+        .site-header {
+            border-bottom: 1px solid var(--border);
+            background: #ffffff;
+        }
+
+        .header-inner {
+            width: min(960px, calc(100% - 40px));
+            min-height: 64px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 0.96rem;
+            color: var(--ink);
+        }
+
+        .top-links {
+            display: flex;
+            gap: 18px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .page-main {
+            width: min(960px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 48px 0 76px;
+        }
+
+        .intro {
+            margin-bottom: 36px;
+        }
+
+        .intro h1 {
+            margin: 0 0 10px;
+            font-size: clamp(1.8rem, 3.6vw, 2.4rem);
+            font-weight: 750;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+        }
+
+        .intro p {
+            margin: 0;
+            color: var(--ink-body);
+            max-width: 64ch;
+        }
+
+        .version-list {
+            display: grid;
+            gap: 18px;
+        }
+
+        .version-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 24px 26px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #ffffff;
+            transition: border-color 150ms ease, box-shadow 150ms ease;
+        }
+
+        .version-card:hover {
+            border-color: var(--blue-border);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+
+        .version-card.latest {
+            border-color: var(--blue-border);
+            background: linear-gradient(120deg, #f8fbff 0%, #ffffff 55%);
+        }
+
+        .version-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+
+        .badge-latest {
+            background: var(--blue-soft);
+            color: var(--blue-dark);
+        }
+
+        .badge-archive {
+            background: var(--surface-soft);
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+
+        .version-card h2 {
+            margin: 0 0 6px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .version-card p {
+            margin: 0;
+            color: var(--ink-body);
+            font-size: 0.94rem;
+            max-width: 64ch;
+        }
+
+        .btn {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            color: var(--ink);
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: var(--surface-soft);
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-dark);
+            color: #ffffff;
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--border);
+            padding: 22px 0;
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        .footer-inner {
+            width: min(960px, calc(100% - 40px));
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        @media (max-width: 720px) {
+            .version-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="./index.html">declarative-spec-base · Study Docs</a>
+            <nav class="top-links" aria-label="Related documentation">
+                <a href="../index.html">Docs Home</a>
+                <a href="../monaco/">Monaco Gallery</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="intro">
+            <h1>Study Documentation Versions</h1>
+            <p>
+                Browse each iteration of the study documentation for <code>declarative-spec-base</code>, ordered from
+                the latest edition to the initial guide.
+            </p>
+        </section>
+
+        <section class="version-list" aria-label="Study documentation versions">
+            <article class="version-card latest">
+                <div>
+                    <div class="version-meta">
+                        <span class="badge badge-latest">Latest · V3</span>
+                    </div>
+                    <h2>Version 3 — Clean Narrative Story &amp; Dedicated Pages Folder</h2>
+                    <p>
+                        Presents a distraction-free three-paragraph story on <code>index.html</code> with zero code
+                        clutter, while placing the simple HTML-to-JSON example, blueprint catalog, package flow, and
+                        Monaco explorer inside <code>v3/pages/</code>.
+                    </p>
+                </div>
+                <a class="btn btn-primary" href="./v3/index.html">Open V3 →</a>
+            </article>
+
+            <article class="version-card">
+                <div>
+                    <div class="version-meta">
+                        <span class="badge badge-archive">V2</span>
+                    </div>
+                    <h2>Version 2 — Interactive Blueprint Explorer &amp; Architecture Suite</h2>
+                    <p>
+                        Multi-page white-theme guide featuring a 3-part tree visual, a searchable 92-blueprint catalog
+                        inspector, file-by-file repository architecture, usage examples, and a dedicated Monaco versions page.
+                    </p>
+                </div>
+                <a class="btn" href="./v2/index.html">Open V2 →</a>
+            </article>
+
+            <article class="version-card">
+                <div>
+                    <div class="version-meta">
+                        <span class="badge badge-archive">V1</span>
+                    </div>
+                    <h2>Version 1 — Initial Three-Page Project Guide</h2>
+                    <p>
+                        Foundational study edition organized across Overview, Blueprint Format, and Using the Package,
+                        introducing the JSON blueprint structure and Monaco spec galleries.
+                    </p>
+                </div>
+                <a class="btn" href="./v1/index.html">Open V1 →</a>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · Study Versions Index</span>
+            <a href="../index.html">← Docs Home</a>
+        </div>
+    </footer>
+</body>
+
+</html>

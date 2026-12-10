@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Simple HTML-to-JSON example showing how declarative-spec-base describes UI components.">
+    <title>Simple Example · declarative-spec-base</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../index.html">declarative-spec-base</a>
+            <nav class="site-nav" aria-label="Documentation navigation">
+                <a href="../index.html">Story</a>
+                <a class="current" href="./example.html" aria-current="page">Simple Example</a>
+                <a href="./blueprints.html">Blueprints</a>
+                <a href="./methods.html">Methods</a>
+                <a href="./integration.html">Package</a>
+                <a href="./monaco.html">Monaco</a>
+                <a class="nav-ext nav-github" href="https://github.com/keshavsoft/declarative-spec-base" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                    <span>GitHub</span>
+                </a>
+                <a class="nav-ext nav-npm" href="https://www.npmjs.com/package/declarative-spec-base" target="_blank" rel="noopener noreferrer" aria-label="npm package">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0v16h16V0H0zm13 13H8v-2h2V5H6v8H3V3h10v10z"/></svg>
+                    <span>npm</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <div class="breadcrumb"><a href="../index.html">Story</a> / Simple Example</div>
+        <h1 class="page-title">From HTML Markup to a JSON Blueprint</h1>
+        <p class="page-lede">
+            Instead of writing HTML elements directly inside templates, each component is described as JSON with
+            <code>tagName</code>, <code>attributes</code>, and <code>children</code> so a renderer can build DOM nodes
+            dynamically.
+        </p>
+
+        <section class="section">
+            <h2>1. A Simple Button Example</h2>
+            <p>Instead of writing this HTML directly:</p>
+            <pre class="code-block"><code>&lt;button class="primary"&gt;Submit&lt;/button&gt;</code></pre>
+            <p>We describe the same element in JSON:</p>
+            <pre class="code-block"><code>{
+  "tagName": "button",
+  "attributes": {
+    "class": "primary"
+  },
+  "children": ["Submit"]
+}</code></pre>
+            <div class="note-box">
+                <strong>The main idea:</strong> HTML UI components are stored as structured JSON first, and a separate
+                DOM compiler or application renderer turns those definitions into live browser elements.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>2. How That Scales to a Real Blueprint (<code>tableSimple</code>)</h2>
+            <p>
+                Inside <code>src/v2/spec.json</code>, larger components like <code>tableSimple</code> nest the same
+                three-part structure and leave empty <code>children</code> arrays with <code>data-role</code> markers so
+                your application can insert header columns and body rows at runtime:
+            </p>
+            <pre class="code-block"><code>{
+  "tagName": "div",
+  "attributes": {
+    "data-role": "table-parent",
+    "id": "table-parent-id"
+  },
+  "children": [
+    {
+      "tagName": "table",
+      "attributes": {
+        "class": "table table-hover table-striped align-middle border mb-0",
+        "id": "table-tag-id"
+      },
+      "children": [
+        {
+          "tagName": "colgroup",
+          "attributes": { "data-role": "table-colgroup", "id": "table-colgroup-id" },
+          "children": []
+        },
+        {
+          "tagName": "thead",
+          "attributes": { "class": "table-dark", "data-role": "table-header", "id": "table-header-id" },
+          "children": [
+            {
+              "tagName": "tr",
+              "attributes": { "data-role": "table-header-row", "id": "table-header-row-id" },
+              "children": []
+            }
+          ]
+        },
+        {
+          "tagName": "tbody",
+          "attributes": { "data-role": "table-body", "id": "table-body-id" },
+          "children": []
+        }
+      ]
+    }
+  ]
+}</code></pre>
+        </section>
+
+        <p><a class="btn btn-primary" href="./blueprints.html">Explore the Blueprint Catalog →</a></p>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>declarative-spec-base · Study V3</span>
+            <a href="../index.html">← Back to Story</a>
+        </div>
+    </footer>
+</body>
+
+</html>
